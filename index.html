@@ -1699,7 +1699,7 @@
           <div class="fact-cell">
             <div class="fact-cell__num mono">04 • PENTAKSIRAN</div>
             <div class="fact-cell__title">Kuiz Pantas</div>
-            <div class="fact-cell__sub">Semakan TP 5 &amp; TP 6</div>
+            <div class="fact-cell__sub">5 Soalan Objektif</div>
           </div>
         </div>
       </div>
@@ -2369,7 +2369,7 @@
             <div id="quizSummary" role="status" aria-live="polite" hidden style="padding: 20px; border: 1px solid var(--pine); border-radius: var(--r-md); background: rgba(27, 107, 70, 0.08);" class="stack-sm">
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
                 <strong style="font-size: 17px;">Keputusan Kuiz</strong>
-                <span id="quizTPBadge" class="tp-badge mono" style="background: var(--pine); color: #ffffff; border-color: var(--pine);">TP 6</span>
+                <span id="quizTPBadge" class="tp-badge mono" style="background: var(--pine); color: #ffffff; border-color: var(--pine);">Skor: 0 / 5</span>
               </div>
               <p id="quizSummaryText" style="font-size: 16px;"></p>
               <div>
@@ -4229,13 +4229,12 @@
 
               if (answered === quizData.length) {
                 quizSummary.hidden = false;
-                const tp = score === 5 ? 'TP 6' : (score >= 4 ? 'TP 5' : (score >= 2 ? 'TP 4' : 'TP 3'));
                 const tpColor = score >= 4 ? '#1b6b46' : (score >= 2 ? '#0066cc' : '#a8460b');
                 const tpBg = score >= 4 ? 'rgba(27, 107, 70, 0.08)' : (score >= 2 ? 'rgba(0, 102, 204, 0.08)' : 'rgba(168, 70, 11, 0.08)');
                 quizSummary.style.borderColor = tpColor;
                 quizSummary.style.background = tpBg;
                 const quizTPBadge = document.getElementById('quizTPBadge');
-                quizTPBadge.textContent = `Anggaran: ${tp}`;
+                quizTPBadge.textContent = `Skor: ${score} / ${quizData.length}`;
                 quizTPBadge.style.background = tpColor;
                 quizTPBadge.style.borderColor = tpColor;
                 document.getElementById('quizSummaryText').textContent = score >= 4
