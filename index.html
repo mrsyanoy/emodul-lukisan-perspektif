@@ -2294,15 +2294,15 @@
             <h2 id="heading07">Kuiz Pentaksiran &amp; Semakan Rakan (PAK-21)</h2>
           </div>
           <p class="section-head__desc">
-            Jawab 6 soalan kuiz pantas dan jalankan aktiviti semakan rakan sebaya <strong>Faham &amp; Kongsi</strong> bagi menilai TP 5 &amp; TP 6.
+            Jawab 5 soalan kuiz pantas dan jalankan aktiviti semakan rakan sebaya <strong>Faham &amp; Kongsi</strong> bagi menilai TP 5 &amp; TP 6.
           </p>
         </div>
 
         <div class="grid" style="align-items: start;">
           <div class="col-span-7 panel stack-md">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
-              <h3>Kuiz Pantas (6 Soalan)</h3>
-              <span id="quizScoreBadge" class="tp-badge mono" role="status" aria-live="polite">Skor: 0 / 6</span>
+              <h3>Kuiz Pantas (5 Soalan)</h3>
+              <span id="quizScoreBadge" class="tp-badge mono" role="status" aria-live="polite">Skor: 0 / 5</span>
             </div>
 
             <div class="quiz-progress">
@@ -4151,12 +4151,6 @@
           opts: ['Berubah secara mendadak tanpa peralihan', 'Berubah secara gradasi halus daripada cerah ke sederhana gelap dan gelap', 'Semua permukaan berwarna sama rata', 'Tiada bayang jatuh'],
           ans: 1,
           exp: 'Permukaan silinder yang melengkung menghasilkan peralihan gradasi ton yang halus daripada cerah ke gelap.'
-        },
-        {
-          q: '6. Apakah langkah kemasan penting untuk mencapai Tahap Penguasaan 6 (TP 6)?',
-          opts: ['Membiarkan garisan binaan tebal dan berselerak', 'Memadam garisan binaan berlebihan supaya bersih dan menebalkan garisan objek dengan kemas', 'Mengabaikan arah sumber cahaya', 'Melukis tanpa pembaris'],
-          ans: 1,
-          exp: 'TP 6 memerlukan kesan pencahayaan yang tepat berserta kemasan yang bersih dan garisan objek yang jelas.'
         }
       ];
 
@@ -4219,16 +4213,16 @@
 
               if (answered === quizData.length) {
                 quizSummary.hidden = false;
-                const tp = score === 6 ? 'TP 6' : (score >= 5 ? 'TP 5' : (score >= 3 ? 'TP 4' : 'TP 3'));
-                const tpColor = score >= 5 ? '#1b6b46' : (score >= 3 ? '#0066cc' : '#a8460b');
-                const tpBg = score >= 5 ? 'rgba(27, 107, 70, 0.08)' : (score >= 3 ? 'rgba(0, 102, 204, 0.08)' : 'rgba(168, 70, 11, 0.08)');
+                const tp = score === 5 ? 'TP 6' : (score >= 4 ? 'TP 5' : (score >= 2 ? 'TP 4' : 'TP 3'));
+                const tpColor = score >= 4 ? '#1b6b46' : (score >= 2 ? '#0066cc' : '#a8460b');
+                const tpBg = score >= 4 ? 'rgba(27, 107, 70, 0.08)' : (score >= 2 ? 'rgba(0, 102, 204, 0.08)' : 'rgba(168, 70, 11, 0.08)');
                 quizSummary.style.borderColor = tpColor;
                 quizSummary.style.background = tpBg;
                 const quizTPBadge = document.getElementById('quizTPBadge');
                 quizTPBadge.textContent = `Anggaran: ${tp}`;
                 quizTPBadge.style.background = tpColor;
                 quizTPBadge.style.borderColor = tpColor;
-                document.getElementById('quizSummaryText').textContent = score >= 5
+                document.getElementById('quizSummaryText').textContent = score >= 4
                   ? `Syabas! Anda memperoleh ${score}/${quizData.length}. Penguasaan konsep lukisan perspektif dan pencahayaan anda sangat cemerlang.`
                   : `Anda memperoleh ${score}/${quizData.length}. Cuba semak semula Bahagian 2 dan Simulator untuk mengukuhkan kefahaman.`;
               }
