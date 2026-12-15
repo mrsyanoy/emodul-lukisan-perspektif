@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<html lang="ms" data-type="software" data-radius="round" data-buttons="pill" data-motion>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,11 @@
   <meta name="site-kind" content="software">
   <title>eModul 2.4 Lukisan Perspektif — Reka Cipta Tingkatan 4</title>
   <meta name="description" content="Modul pembelajaran interaktif Reka Cipta Tingkatan 4 bagi topik 2.4 Lukisan Perspektif: 1, 2 dan 3 titik lenyap, simulator cahaya dan bayang, video tunjuk cara, kuiz serta semakan PAK-21.">
-  <meta name="theme-color" content="#f5f4ef">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="eModul 2.4 Lukisan Perspektif — Reka Cipta Tingkatan 4">
   <meta property="og:description" content="Pelajari teknik lukisan perspektif satu, dua dan tiga titik menggunakan Garis Ufuk, Titik Lenyap serta aplikasi ton cahaya dan bayang secara interaktif.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23181815'/%3E%3Cpath d='M16 5L6 10.5v11L16 27l10-5.5v-11L16 5z' fill='none' stroke='%23f5f4ef' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 27V16M16 16L6 10.5M16 16l10-5.5' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M16 5L6 10.5v11L16 27l10-5.5v-11L16 5z' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 27V16M16 16L6 10.5M16 16l10-5.5' fill='none' stroke='%230066cc' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,29 +21,30 @@
   </script>
   <style>
     :root {
-      --g-main: #f5f4ef;
-      --g-alt: #eae8e0;
+      --g-main: #ffffff;
+      --g-alt: #f5f5f7;
       --g-surface: #ffffff;
-      --g-dark: #17181b;
-      --g-dark-surface: #202227;
-      --ink: #181815;
-      --muted: #5b5950;
-      --ink-dark-bg: #f5f4ef;
-      --muted-dark-bg: #b4b1a6;
-      --line: rgba(24, 24, 21, 0.14);
-      --line-strong: rgba(24, 24, 21, 0.28);
-      --line-dark: rgba(245, 244, 239, 0.16);
-      --action: #1d4ed8;
-      --action-hover: #163db0;
+      --g-subtle: #fbfbfd;
+      --g-dark: #000000;
+      --g-dark-surface: #161618;
+      --ink: #1d1d1f;
+      --muted: #636368;
+      --ink-dark-bg: #f5f5f7;
+      --muted-dark-bg: #a1a1a6;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --action: #0066cc;
+      --action-hover: #0051a3;
       --action-ink: #ffffff;
       --vermilion: #a8460b;
       --pine: #1b6b46;
       --danger: #b42318;
 
-      --r-sm: 4px;
-      --r-md: 6px;
-      --r-lg: 8px;
-      --r-btn: 4px;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 20px;
+      --r-btn: 980px;
 
       --nav: 72px;
       --gut: 80px;
@@ -69,7 +70,7 @@
       margin: 0;
       background-color: var(--g-main);
       color: var(--ink);
-      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Instrument Sans', 'Segoe UI', sans-serif;
       font-size: 16px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -77,7 +78,7 @@
     }
 
     ::selection {
-      background: rgba(29, 78, 216, 0.16);
+      background: rgba(0, 102, 204, 0.16);
       color: var(--ink);
     }
 
@@ -140,14 +141,16 @@
       transform: translateY(0);
     }
 
-    /* ==================== FIXED OPAQUE HEADER ==================== */
+    /* ==================== FIXED FROSTED APPLE NAVBAR ==================== */
     header.nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       min-height: var(--nav);
-      background: var(--g-main);
+      background: rgba(251, 251, 253, 0.84);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--line);
       z-index: 40;
     }
@@ -261,7 +264,9 @@
     .mobile-sheet {
       position: fixed;
       inset: var(--nav) 0 0 0;
-      background: var(--g-main);
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--line);
       z-index: 39;
       padding: 20px var(--gut) 32px;
@@ -350,8 +355,8 @@
         border-color: var(--ink);
       }
       .btn--dark-ghost:hover {
-        background: rgba(245, 244, 239, 0.08);
-        border-color: rgba(245, 244, 239, 0.45);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.42);
       }
     }
 
@@ -375,7 +380,7 @@
       text-decoration: none;
       font-weight: 600;
       color: var(--action);
-      border-bottom: 1px solid rgba(29, 78, 216, 0.35);
+      border-bottom: 1px solid rgba(0, 102, 204, 0.35);
       padding-bottom: 1px;
       transition: color 150ms var(--ease), border-color 150ms var(--ease);
     }
@@ -397,11 +402,13 @@
     }
 
     .band--alt {
-      background: var(--g-alt);
+      background: linear-gradient(180deg, #f5f5f7 0%, #f0f0f5 100%);
     }
 
     .band--dark {
-      background: var(--g-dark);
+      background:
+        radial-gradient(ellipse 72% 42% at 50% 0%, rgba(0, 102, 204, 0.14), transparent 68%),
+        linear-gradient(180deg, #000000 0%, #0d0d10 100%);
       color: var(--ink-dark-bg);
       border-top-color: var(--line-dark);
     }
@@ -445,11 +452,11 @@
     }
 
     .eyebrow__code {
-      padding: 3px 8px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-sm);
-      background: var(--g-surface);
-      color: var(--ink);
+      padding: 4px 12px;
+      border: 1px solid rgba(0, 102, 204, 0.22);
+      border-radius: 980px;
+      background: rgba(0, 102, 204, 0.08);
+      color: var(--action);
       font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
@@ -457,9 +464,9 @@
     }
 
     .band--dark .eyebrow__code {
-      background: var(--g-dark-surface);
-      border-color: var(--line-dark);
-      color: var(--ink-dark-bg);
+      background: rgba(147, 197, 253, 0.12);
+      border-color: rgba(147, 197, 253, 0.28);
+      color: #93c5fd;
     }
 
     h1, h2, h3, h4 {
@@ -490,7 +497,9 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--g-main);
+      background:
+        radial-gradient(ellipse 64% 58% at 72% 44%, rgba(0, 102, 204, 0.065), transparent 72%),
+        linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
     }
 
     .hero__grid {
@@ -539,6 +548,7 @@
       background: var(--g-surface);
       border: 1px solid var(--line-strong);
       border-radius: var(--r-lg);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
       overflow: hidden;
     }
 
@@ -548,9 +558,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px 12px;
-      padding: 12px 16px;
+      padding: 12px 18px;
       border-bottom: 1px solid var(--line);
-      background: #faf9f6;
+      background: var(--g-subtle);
       font-size: 13px;
       color: var(--muted);
     }
@@ -650,9 +660,16 @@
     /* ==================== CARDS & PANELS ==================== */
     .panel {
       background: var(--g-surface);
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--line);
       border-radius: var(--r-lg);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
       padding: 28px;
+    }
+
+    .band--main .panel {
+      background: var(--g-subtle);
+      border-color: var(--line-strong);
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.045);
     }
 
     .panel--compact {
@@ -662,6 +679,7 @@
     .band--dark .panel {
       background: var(--g-dark-surface);
       border-color: var(--line-dark);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
       color: var(--ink-dark-bg);
     }
 
@@ -671,38 +689,39 @@
     @media (hover: hover) and (pointer: fine) {
       .linked-card:hover {
         transform: translateY(-2px);
-        border-color: rgba(245, 244, 239, 0.36);
+        border-color: rgba(255, 255, 255, 0.34);
       }
     }
 
-    /* Segmented Tabs / Controls */
+    /* Apple Segmented Controls */
     .seg {
       display: inline-flex;
       flex-wrap: wrap;
-      background: var(--g-alt);
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-sm);
+      background: #e8e8ed;
+      border: none;
+      border-radius: 12px;
       padding: 4px;
-      gap: 8px;
+      gap: 4px;
     }
 
     .seg__btn {
       min-height: 44px;
-      padding: 0 14px;
+      padding: 0 16px;
       border: none;
-      border-radius: 3px;
+      border-radius: 9px;
       background: transparent;
       color: var(--muted);
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
     }
 
     .seg__btn[aria-selected="true"],
     .seg__btn.is-active {
-      background: var(--ink);
-      color: var(--g-main);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
     /* Custom Range Sliders */
@@ -716,8 +735,8 @@
     }
     input[type="range"]::-webkit-slider-runnable-track {
       height: 4px;
-      border-radius: 2px;
-      background: rgba(24, 24, 21, 0.2);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.16);
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -727,8 +746,8 @@
       margin-top: -7px;
       border-radius: 50%;
       background: var(--action);
-      border: 2px solid var(--g-surface);
-      box-shadow: 0 0 0 1px var(--ink);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
       transition: transform 120ms var(--ease);
     }
     input[type="range"].vermilion-slider::-webkit-slider-thumb {
@@ -774,7 +793,7 @@
       border: 2px solid #ffffff;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 8px rgba(24, 24, 21, 0.25);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
 
     .rangsangan-btn {
@@ -783,7 +802,7 @@
       padding: 16px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-subtle);
       cursor: pointer;
       transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
     }
@@ -804,7 +823,7 @@
       margin-top: 12px;
       padding: 12px 14px;
       border-left: 2px solid var(--action);
-      background: rgba(29, 78, 216, 0.05);
+      background: rgba(0, 102, 204, 0.05);
       font-size: 16px;
       line-height: 1.55;
       color: var(--ink);
@@ -820,10 +839,10 @@
       margin-top: 8px;
     }
     .keyword-tag {
-      padding: 5px 12px;
+      padding: 5px 14px;
       border: 1px solid var(--line-strong);
-      border-radius: var(--r-sm);
-      background: var(--g-main);
+      border-radius: 980px;
+      background: var(--g-alt);
       font-size: 14px;
       font-weight: 500;
       color: var(--ink);
@@ -893,7 +912,7 @@
       padding: 14px 16px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
     }
     .spec-cell__label {
       font-size: 13px;
@@ -928,7 +947,7 @@
       font-weight: 600;
       color: var(--muted);
       border-bottom: 1px solid var(--line-strong);
-      background: var(--g-main);
+      background: var(--g-alt);
     }
     table.spec-table td {
       padding: 14px 16px;
@@ -959,8 +978,8 @@
 
     .sim-tip {
       margin-top: 10px;
-      padding: 8px 12px;
-      background: var(--g-main);
+      padding: 8px 14px;
+      background: var(--g-alt);
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
       font-size: 13px;
@@ -972,7 +991,7 @@
       padding: 16px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1001,7 +1020,7 @@
 
     .step-pill {
       min-height: 44px;
-      padding: 8px 12px;
+      padding: 8px 14px;
       border: 1px solid var(--line-strong);
       border-radius: var(--r-sm);
       background: var(--g-surface);
@@ -1025,7 +1044,7 @@
       padding: 14px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
     }
 
     .tone-swatch {
@@ -1048,10 +1067,10 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: var(--r-sm);
+      border-radius: var(--r-md);
       overflow: hidden;
       border: 1px solid var(--line-dark);
-      background: #0d0e11;
+      background: #000000;
     }
 
     .video-frame iframe {
@@ -1066,7 +1085,7 @@
       padding: 0 14px;
       border-radius: var(--r-sm);
       border: 1px solid var(--line-dark);
-      background: #141518;
+      background: #1c1c1e;
       color: var(--ink-dark-bg);
       font-size: 16px;
     }
@@ -1148,7 +1167,7 @@
       padding: 14px 16px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1178,7 +1197,7 @@
       padding: 12px 14px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
     }
 
     .guide-step__title {
@@ -1213,7 +1232,7 @@
       padding: 18px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1267,7 +1286,7 @@
       padding: 14px;
       border: 1px solid var(--line);
       border-radius: var(--r-md);
-      background: var(--g-main);
+      background: var(--g-alt);
       cursor: pointer;
       font-size: 16px;
       line-height: 1.5;
@@ -1295,7 +1314,7 @@
     /* ==================== FOOTER ==================== */
     footer.closing {
       background: var(--g-alt);
-      border-top: 1px solid var(--line-strong);
+      border-top: 1px solid var(--line);
       padding: 48px 0;
     }
 
@@ -1602,17 +1621,17 @@
               <div id="compareStage" class="compare-stage">
                 <!-- Lapisan Bawah: 3D Perspektif Berbayang -->
                 <svg viewBox="0 0 640 400" style="width: 100%; height: 100%;" aria-label="Lukisan Perspektif 3D Berbayang">
-                  <rect width="640" height="230" fill="#faf9f6"/>
-                  <rect y="230" width="640" height="170" fill="#eae8e0"/>
-                  <line x1="0" y1="230" x2="640" y2="230" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+                  <rect width="640" height="230" fill="#fbfbfd"/>
+                  <rect y="230" width="640" height="170" fill="#f5f5f7"/>
+                  <line x1="0" y1="230" x2="640" y2="230" stroke="#0066cc" stroke-width="1.4" stroke-dasharray="6 4"/>
                   <!-- Sumber Cahaya -->
                   <circle cx="96" cy="72" r="36" fill="rgba(168, 70, 11, 0.14)"/>
                   <circle cx="96" cy="72" r="14" fill="#a8460b"/>
                   <text x="96" y="126" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">Sumber Cahaya</text>
                   <!-- Bayang Jatuh -->
-                  <polygon points="320,335 455,284.4 570,315 435,368" fill="rgba(24, 24, 21, 0.22)"/>
+                  <polygon points="320,335 455,284.4 570,315 435,368" fill="rgba(29, 29, 31, 0.2)"/>
                   <!-- Garisan Binaan ke TL1 & TL2 -->
-                  <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
+                  <g stroke="#0066cc" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
                     <line x1="40" y1="230" x2="320" y2="105"/><line x1="40" y1="230" x2="320" y2="335"/>
                     <line x1="600" y1="230" x2="320" y2="105"/><line x1="600" y1="230" x2="320" y2="335"/>
                   </g>
@@ -1621,11 +1640,11 @@
                   <circle cx="600" cy="230" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
                   <text x="600" y="214" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
                   <!-- Bongkah 3D -->
-                  <polygon points="195,160.8 320,105 320,335 195,288.1" fill="#dbeafe" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
-                  <polygon points="320,105 455,165.3 455,284.4 320,335" fill="#7c8594" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+                  <polygon points="195,160.8 320,105 320,335 195,288.1" fill="#dbeafe" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
+                  <polygon points="320,105 455,165.3 455,284.4 320,335" fill="#7c8594" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
                   <!-- Label Penunjuk -->
-                  <rect x="408" y="16" width="216" height="30" rx="4" fill="#ffffff" stroke="rgba(24,24,21,0.22)"/>
-                  <text x="516" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">3D Perspektif + Bayang</text>
+                  <rect x="408" y="16" width="216" height="30" rx="8" fill="#ffffff" stroke="rgba(0,0,0,0.16)"/>
+                  <text x="516" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#0066cc">3D Perspektif + Bayang</text>
                 </svg>
 
                 <!-- Lapisan Atas: 2D Rata -->
@@ -1633,9 +1652,9 @@
                   <svg viewBox="0 0 640 400" style="width: 100%; height: 100%;" aria-label="Pandangan Rata 2D">
                     <rect width="640" height="400" fill="#ffffff"/>
                     <line x1="60" y1="320" x2="580" y2="320" stroke="#9b988e" stroke-width="2"/>
-                    <rect x="200" y="110" width="240" height="210" fill="#eae8e0" stroke="#181815" stroke-width="2.4"/>
-                    <rect x="16" y="16" width="196" height="30" rx="4" fill="#f5f4ef" stroke="rgba(24,24,21,0.22)"/>
-                    <text x="114" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#181815">Pandangan Rata 2D</text>
+                    <rect x="200" y="110" width="240" height="210" fill="#f5f5f7" stroke="#1d1d1f" stroke-width="2.4"/>
+                    <rect x="16" y="16" width="196" height="30" rx="8" fill="#f5f5f7" stroke="rgba(0,0,0,0.16)"/>
+                    <text x="114" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d1d1f">Pandangan Rata 2D</text>
                   </svg>
                 </div>
 
@@ -1707,7 +1726,7 @@
         <!-- 3 Kad Istilah Asas -->
         <div class="term-grid">
           <article class="panel">
-            <div class="term-code mono" style="color: var(--action); border-color: rgba(29, 78, 216, 0.35); background: rgba(29, 78, 216, 0.06);">GU</div>
+            <div class="term-code mono" style="color: var(--action); border-color: rgba(0, 102, 204, 0.28); background: rgba(0, 102, 204, 0.08);">GU</div>
             <h3>Garis Ufuk (GU)</h3>
             <p style="margin-top: 8px; color: var(--ink);">
               Garisan mendatar khayalan yang mewakili <strong>paras mata pemerhati</strong>. Semua Titik Lenyap utama (TL1 &amp; TL2) diletakkan di atas garisan ini.
@@ -1834,7 +1853,7 @@
             <div class="step-bar">
               <div style="flex: 1 1 200px; min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                  <span id="stepBadge" class="mono" style="font-size: 13px; padding: 3px 8px; border-radius: 3px; background: rgba(29, 78, 216, 0.1); color: var(--action); font-weight: 500;">Langkah 4 / 4</span>
+                  <span id="stepBadge" class="mono" style="font-size: 13px; padding: 3px 10px; border-radius: 980px; background: rgba(0, 102, 204, 0.1); color: var(--action); font-weight: 500;">Langkah 4 / 4</span>
                   <strong id="stepTitle" style="font-size: 16px;">Kemasan &amp; Bayang</strong>
                 </div>
                 <p id="stepDesc" style="margin-top: 6px; font-size: 16px; color: var(--muted);">Tambahkan ton permukaan lembut pada bongkah agar kedalaman ruang 3D kelihatan jelas dan kemas.</p>
@@ -2411,7 +2430,7 @@
         heroCtx.fillRect(0, 0, w, h);
 
         // Grid lukisan kejuruteraan halus
-        heroCtx.strokeStyle = 'rgba(29, 78, 216, 0.065)';
+        heroCtx.strokeStyle = 'rgba(0, 102, 204, 0.065)';
         heroCtx.lineWidth = 1;
         for (let x = 0; x < w; x += 28) { heroCtx.beginPath(); heroCtx.moveTo(x, 0); heroCtx.lineTo(x, h); heroCtx.stroke(); }
         for (let y = 0; y < h; y += 28) { heroCtx.beginPath(); heroCtx.moveTo(0, y); heroCtx.lineTo(w, y); heroCtx.stroke(); }
@@ -2423,7 +2442,7 @@
 
         // Garis Ufuk & Garis Bumi
         heroCtx.save();
-        heroCtx.strokeStyle = '#1d4ed8';
+        heroCtx.strokeStyle = '#0066cc';
         heroCtx.lineWidth = 1.3;
         heroCtx.setLineDash([6, 4]);
         heroCtx.beginPath(); heroCtx.moveTo(0, guY); heroCtx.lineTo(w, guY); heroCtx.stroke();
@@ -2444,7 +2463,7 @@
         const backTop = intersect(lTop, tl2, rTop, tl1);
 
         heroCtx.save();
-        heroCtx.strokeStyle = 'rgba(29, 78, 216, 0.35)';
+        heroCtx.strokeStyle = 'rgba(0, 102, 204, 0.35)';
         heroCtx.lineWidth = 1;
         heroCtx.setLineDash([4, 4]);
         [[cTop, tl1], [cBot, tl1], [cTop, tl2], [cBot, tl2], [lTop, tl2], [rTop, tl1]].forEach(([a, b]) => {
@@ -2459,14 +2478,14 @@
           heroCtx.closePath();
           heroCtx.fillStyle = fill;
           heroCtx.fill();
-          heroCtx.strokeStyle = '#181815';
+          heroCtx.strokeStyle = '#1d1d1f';
           heroCtx.lineWidth = lw;
           heroCtx.lineJoin = 'round';
           heroCtx.stroke();
         };
 
         // Bayang jatuh halus ke kanan
-        heroCtx.fillStyle = 'rgba(24, 24, 21, 0.14)';
+        heroCtx.fillStyle = 'rgba(29, 29, 31, 0.14)';
         heroCtx.beginPath();
         heroCtx.moveTo(cBot.x, cBot.y);
         heroCtx.lineTo(rBot.x, rBot.y);
@@ -2500,7 +2519,7 @@
 
         heroCtx.textAlign = 'center';
         heroCtx.font = '500 13px "DM Mono", monospace';
-        heroCtx.fillStyle = '#1d4ed8';
+        heroCtx.fillStyle = '#0066cc';
         heroCtx.fillText(w < 360 ? 'GU (Aras Mata)' : 'GU (Aras Mata)', w * 0.5, guY - 10);
         heroCtx.textAlign = 'left';
         heroCtx.fillStyle = '#1b6b46';
@@ -2600,19 +2619,19 @@
           lines: 'Garisan mendatar dan menegak kekal selari; hanya garisan sisi kedalaman menumpu ke TL1.',
           examples: 'Jalan raya lurus, koridor bangunan, dan landasan kereta api.',
           svg: `<svg viewBox="0 0 400 240" style="width: 100%; height: auto; aspect-ratio: 400 / 240; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 1 Titik">
-            <line x1="16" y1="62" x2="384" y2="62" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="16" y1="62" x2="384" y2="62" stroke="#0066cc" stroke-width="1.4" stroke-dasharray="6 4"/>
             <line x1="16" y1="205" x2="384" y2="205" stroke="#1b6b46" stroke-width="1.5"/>
-            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+            <g stroke="#0066cc" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
               <line x1="200" y1="62" x2="120" y2="122"/>
               <line x1="200" y1="62" x2="260" y2="122"/>
               <line x1="200" y1="62" x2="120" y2="205"/>
               <line x1="200" y1="62" x2="260" y2="205"/>
             </g>
-            <polygon points="120,122 260,122 239,101 148,101" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="120" y="122" width="140" height="83" fill="#f8fafc" stroke="#181815" stroke-width="2.2"/>
+            <polygon points="120,122 260,122 239,101 148,101" fill="#dbeafe" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="120" y="122" width="140" height="83" fill="#f8fafc" stroke="#1d1d1f" stroke-width="2.2"/>
             <circle cx="200" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <text x="200" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
-            <text x="16" y="52" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">GU (Garis Ufuk)</text>
+            <text x="16" y="52" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#0066cc">GU (Garis Ufuk)</text>
             <text x="16" y="224" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1b6b46">GB (Garis Bumi)</text>
           </svg>`
         },
@@ -2624,21 +2643,21 @@
           lines: 'Garisan menegak kekal tegak dan selari; garisan sisi kiri menumpu ke TL1 manakala sisi kanan menumpu ke TL2.',
           examples: 'Bucu bangunan di simpang jalan, perabot, dan produk berbentuk kotak.',
           svg: `<svg viewBox="0 0 400 240" style="width: 100%; height: auto; aspect-ratio: 400 / 240; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 2 Titik">
-            <line x1="16" y1="62" x2="384" y2="62" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="16" y1="62" x2="384" y2="62" stroke="#0066cc" stroke-width="1.4" stroke-dasharray="6 4"/>
             <line x1="16" y1="205" x2="384" y2="205" stroke="#1b6b46" stroke-width="1.5"/>
-            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+            <g stroke="#0066cc" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
               <line x1="28" y1="62" x2="200" y2="112"/><line x1="28" y1="62" x2="200" y2="205"/>
               <line x1="372" y1="62" x2="200" y2="112"/><line x1="372" y1="62" x2="200" y2="205"/>
               <line x1="28" y1="62" x2="255" y2="96"/><line x1="372" y1="62" x2="145" y2="96"/>
             </g>
-            <polygon points="200,112 145,96 200,87.8 255,96" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="200,112 145,96 145,159.3 200,205" fill="#f8fafc" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
-            <polygon points="200,112 255,96 255,159.3 200,205" fill="#cbd5e1" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,112 145,96 200,87.8 255,96" fill="#dbeafe" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="200,112 145,96 145,159.3 200,205" fill="#f8fafc" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,112 255,96 255,159.3 200,205" fill="#cbd5e1" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
             <circle cx="28" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <circle cx="372" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <text x="28" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
             <text x="372" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
-            <text x="200" y="51" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">GU</text>
+            <text x="200" y="51" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#0066cc">GU</text>
             <text x="16" y="224" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1b6b46">GB</text>
           </svg>`
         },
@@ -2650,9 +2669,9 @@
           lines: 'Tiada garisan menegak yang selari — kesemua garisan sisi menegak condong dan menumpu tepat ke TL3.',
           examples: 'Bangunan pencakar langit, menara berkembar, dan pemandangan bandar dari udara.',
           svg: `<svg viewBox="0 0 400 260" style="width: 100%; height: auto; aspect-ratio: 400 / 260; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 3 Titik">
-            <line x1="12" y1="48" x2="388" y2="48" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="12" y1="48" x2="388" y2="48" stroke="#0066cc" stroke-width="1.4" stroke-dasharray="6 4"/>
             <line x1="80" y1="242" x2="320" y2="242" stroke="#9b988e" stroke-width="1" stroke-dasharray="4 4"/>
-            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+            <g stroke="#0066cc" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
               <line x1="24" y1="48" x2="200" y2="96"/>
               <line x1="24" y1="48" x2="259.84" y2="79.68"/>
               <line x1="24" y1="48" x2="200" y2="178"/>
@@ -2663,16 +2682,16 @@
               <line x1="200" y1="242" x2="140.16" y2="79.68"/>
               <line x1="200" y1="242" x2="259.84" y2="79.68"/>
             </g>
-            <polygon points="200,96 140.16,79.68 200,71.64 259.84,79.68" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
-            <polygon points="200,96 140.16,79.68 167.58,154.05 200,178" fill="#f8fafc" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
-            <polygon points="200,96 259.84,79.68 232.42,154.05 200,178" fill="#cbd5e1" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,96 140.16,79.68 200,71.64 259.84,79.68" fill="#dbeafe" stroke="#1d1d1f" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="200,96 140.16,79.68 167.58,154.05 200,178" fill="#f8fafc" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,96 259.84,79.68 232.42,154.05 200,178" fill="#cbd5e1" stroke="#1d1d1f" stroke-width="2.2" stroke-linejoin="round"/>
             <circle cx="24" cy="48" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <circle cx="376" cy="48" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <circle cx="200" cy="242" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
             <text x="24" y="32" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
             <text x="376" y="32" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
             <text x="224" y="246" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL3</text>
-            <text x="200" y="35" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">Garis Ufuk (GU)</text>
+            <text x="200" y="35" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#0066cc">Garis Ufuk (GU)</text>
           </svg>`
         }
       };
@@ -2809,7 +2828,7 @@
 
         pCtx.fillStyle = '#ffffff';
         pCtx.fillRect(0, 0, w, h);
-        pCtx.strokeStyle = 'rgba(29, 78, 216, 0.06)';
+        pCtx.strokeStyle = 'rgba(0, 102, 204, 0.06)';
         pCtx.lineWidth = 1;
         for (let x = 0; x < w; x += 28) { pCtx.beginPath(); pCtx.moveTo(x, 0); pCtx.lineTo(x, h); pCtx.stroke(); }
         for (let y = 0; y < h; y += 28) { pCtx.beginPath(); pCtx.moveTo(0, y); pCtx.lineTo(w, y); pCtx.stroke(); }
@@ -2819,7 +2838,7 @@
         const handles = getHandles(w, h);
 
         pCtx.save();
-        pCtx.strokeStyle = '#1d4ed8';
+        pCtx.strokeStyle = '#0066cc';
         pCtx.lineWidth = 1.4;
         pCtx.setLineDash([7, 5]);
         pCtx.beginPath(); pCtx.moveTo(0, guY); pCtx.lineTo(w, guY); pCtx.stroke();
@@ -2833,14 +2852,14 @@
 
         const drawGuide = (a, b) => {
           pCtx.save();
-          pCtx.strokeStyle = 'rgba(29, 78, 216, 0.42)';
+          pCtx.strokeStyle = 'rgba(0, 102, 204, 0.42)';
           pCtx.lineWidth = 1;
           pCtx.setLineDash([4, 4]);
           pCtx.beginPath(); pCtx.moveTo(a.x, a.y); pCtx.lineTo(b.x, b.y); pCtx.stroke();
           pCtx.restore();
         };
 
-        const drawPoly = (pts, fill, stroke = '#181815', lw = 2.4) => {
+        const drawPoly = (pts, fill, stroke = '#1d1d1f', lw = 2.4) => {
           pCtx.beginPath();
           pts.forEach((p, i) => i === 0 ? pCtx.moveTo(p.x, p.y) : pCtx.lineTo(p.x, p.y));
           pCtx.closePath();
@@ -2869,7 +2888,7 @@
               if (tl.x > fTR.x) drawPoly([fTR, bTR, bBR, fBR], shaded ? 'rgba(203, 213, 225, 0.78)' : null);
               drawPoly([fTL, fTR, fBR, fBL], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
             } else {
-              drawPoly([fTL, fTR, fBR, fBL], null, 'rgba(29, 78, 216, 0.72)', 1.5);
+              drawPoly([fTL, fTR, fBR, fBL], null, 'rgba(0, 102, 204, 0.72)', 1.5);
             }
           } else if (simState.mode === 2) {
             const tl1 = handles[0], tl2 = handles[1];
@@ -2889,7 +2908,7 @@
               drawPoly([cTop, lTop, lBot, cBot], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
               drawPoly([cTop, rTop, rBot, cBot], shaded ? 'rgba(203, 213, 225, 0.84)' : null);
             } else {
-              pCtx.strokeStyle = 'rgba(29, 78, 216, 0.72)'; pCtx.lineWidth = 1.6;
+              pCtx.strokeStyle = 'rgba(0, 102, 204, 0.72)'; pCtx.lineWidth = 1.6;
               pCtx.beginPath(); pCtx.moveTo(cTop.x, cTop.y); pCtx.lineTo(cBot.x, cBot.y); pCtx.stroke();
             }
           } else {
@@ -2916,7 +2935,7 @@
               drawPoly([frontTop, leftTop, leftBottom, frontBottom], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
               drawPoly([frontTop, rightTop, rightBottom, frontBottom], shaded ? 'rgba(203, 213, 225, 0.84)' : null);
             } else {
-              pCtx.strokeStyle = 'rgba(29, 78, 216, 0.72)'; pCtx.lineWidth = 1.6;
+              pCtx.strokeStyle = 'rgba(0, 102, 204, 0.72)'; pCtx.lineWidth = 1.6;
               pCtx.beginPath(); pCtx.moveTo(frontTop.x, frontTop.y); pCtx.lineTo(frontBottom.x, frontBottom.y); pCtx.stroke();
             }
           }
@@ -2926,7 +2945,7 @@
           pCtx.font = '500 13px "DM Mono", monospace';
           const guLabel = w < 360 ? 'GU' : 'Garis Ufuk (GU)';
           const guLabelY = Math.max(16, guY - 10);
-          pCtx.fillStyle = '#1d4ed8';
+          pCtx.fillStyle = '#0066cc';
           if (simState.mode === 1) {
             const tl1 = handles[0];
             if (tl1.x < w * 0.55) {
@@ -2941,7 +2960,7 @@
             const guLabelW = pCtx.measureText(guLabel).width + 10;
             pCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
             pCtx.fillRect(w * 0.5 - guLabelW * 0.5, guLabelY - 13, guLabelW, 17);
-            pCtx.fillStyle = '#1d4ed8';
+            pCtx.fillStyle = '#0066cc';
             pCtx.fillText(guLabel, w * 0.5, guLabelY);
           }
           pCtx.textAlign = 'left';
@@ -3112,10 +3131,10 @@
         lCtx.clearRect(0, 0, w, h);
 
         const bg = lCtx.createLinearGradient(0, 0, 0, h);
-        bg.addColorStop(0, '#faf9f6');
-        bg.addColorStop(0.68, '#f5f4ef');
-        bg.addColorStop(0.68, '#e5e3da');
-        bg.addColorStop(1, '#eae8e0');
+        bg.addColorStop(0, '#ffffff');
+        bg.addColorStop(0.68, '#f5f5f7');
+        bg.addColorStop(0.68, '#e8e8ed');
+        bg.addColorStop(1, '#f0f0f5');
         lCtx.fillStyle = bg;
         lCtx.fillRect(0, 0, w, h);
 
@@ -3157,7 +3176,7 @@
           const rTop = { x: cx + dx, y: topFrontY - dy }, rBot = { x: cx + dx, y: botY - dy };
           const bTop = { x: cx, y: topFrontY - dy * 1.85 };
 
-          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.fillStyle = 'rgba(29, 29, 31, 0.22)';
           lCtx.beginPath();
           lCtx.moveTo(lBot.x, lBot.y); lCtx.lineTo(cBot.x, cBot.y); lCtx.lineTo(rBot.x, rBot.y);
           lCtx.lineTo(rBot.x + shadowShift + Math.min(18, w * 0.03), rBot.y + dy * 0.85);
@@ -3172,7 +3191,7 @@
           const face = (pts, col) => {
             lCtx.beginPath(); pts.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
             lCtx.closePath(); lCtx.fillStyle = col; lCtx.fill();
-            lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
+            lCtx.strokeStyle = '#1d1d1f'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
           };
           face([cTop, lTop, bTop, rTop], toneColor(bTopVal));
           face([cTop, lTop, lBot, cBot], toneColor(bLeft));
@@ -3180,13 +3199,13 @@
 
           if (lightState.showLabels) {
             lCtx.font = '500 13px "DM Mono", monospace'; lCtx.textAlign = 'center';
-            lCtx.fillStyle = '#181815';
+            lCtx.fillStyle = '#1d1d1f';
             lCtx.fillText(Math.abs(dir) < 0.25 ? 'Cerah' : 'Sederhana', cx, topFrontY - dy + 5);
             const sideMidY = (topFrontY + botY - dy) * 0.5 + 4;
             const stagger = dx < 74 ? 9 : 0;
-            lCtx.fillStyle = bLeft > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillStyle = bLeft > 0.5 ? '#1d1d1f' : '#ffffff';
             lCtx.fillText(bLeft > 0.65 ? 'Cerah' : (bLeft < 0.35 ? 'Gelap' : 'Sederhana'), cx - dx * 0.5, sideMidY - stagger);
-            lCtx.fillStyle = bRight > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillStyle = bRight > 0.5 ? '#1d1d1f' : '#ffffff';
             lCtx.fillText(bRight > 0.65 ? 'Cerah' : (bRight < 0.35 ? 'Gelap' : 'Sederhana'), cx + dx * 0.5, sideMidY + stagger);
           }
         } else if (lightState.obj === 'pyramid') {
@@ -3198,7 +3217,7 @@
           const pBack = { x: cx, y: botY - dy * 1.7 };
           const tip = { x: cx + shadowShift * 1.45, y: botY + Math.max(8, h * 0.04) };
 
-          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.fillStyle = 'rgba(29, 29, 31, 0.22)';
           lCtx.beginPath();
           const shadowPoly = shadowShift >= 0 ? [pBack, pR, tip, pC] : [pBack, pC, tip, pL];
           shadowPoly.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
@@ -3210,7 +3229,7 @@
           const tri = (pts, col) => {
             lCtx.beginPath(); pts.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
             lCtx.closePath(); lCtx.fillStyle = col; lCtx.fill();
-            lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
+            lCtx.strokeStyle = '#1d1d1f'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
           };
           tri([apex, pL, pC], toneColor(bLeft));
           tri([apex, pC, pR], toneColor(bRight));
@@ -3219,9 +3238,9 @@
             lCtx.font = '500 13px "DM Mono", monospace'; lCtx.textAlign = 'center';
             const baseLabelY = botY - dy * 1.2;
             const stagger = dx < 74 ? 9 : 0;
-            lCtx.fillStyle = bLeft > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillStyle = bLeft > 0.5 ? '#1d1d1f' : '#ffffff';
             lCtx.fillText(bLeft > 0.65 ? 'Cerah' : (bLeft < 0.35 ? 'Gelap' : 'Sederhana'), cx - dx * 0.40, baseLabelY - stagger);
-            lCtx.fillStyle = bRight > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillStyle = bRight > 0.5 ? '#1d1d1f' : '#ffffff';
             lCtx.fillText(bRight > 0.65 ? 'Cerah' : (bRight < 0.35 ? 'Gelap' : 'Sederhana'), cx + dx * 0.40, baseLabelY + stagger);
           }
         } else {
@@ -3229,7 +3248,7 @@
           const ry = Math.max(10, Math.min(h * 0.05, 22));
           const topY = h * 0.36, cylBotY = botY - ry * 0.5;
 
-          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.fillStyle = 'rgba(29, 29, 31, 0.22)';
           lCtx.beginPath();
           lCtx.ellipse(cx + shadowShift * 0.75, cylBotY + ry * 0.6, rx * 1.15, ry * 0.95, 0, 0, Math.PI * 2);
           lCtx.fill();
@@ -3250,24 +3269,24 @@
           lCtx.lineTo(cx + rx, topY);
           lCtx.closePath();
           lCtx.fill();
-          lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.stroke();
+          lCtx.strokeStyle = '#1d1d1f'; lCtx.lineWidth = 2; lCtx.stroke();
 
           lCtx.fillStyle = toneColor(Math.max(0.68, 0.92 - Math.abs(dir) * 0.16));
           lCtx.beginPath(); lCtx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2); lCtx.fill();
-          lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.stroke();
+          lCtx.strokeStyle = '#1d1d1f'; lCtx.lineWidth = 2; lCtx.stroke();
 
           if (lightState.showLabels) {
             lCtx.font = '500 13px "DM Mono", monospace';
             const midY = (topY + cylBotY) * 0.5 + 4;
             if (Math.abs(dir) < 0.24) {
               lCtx.textAlign = 'center';
-              lCtx.fillStyle = '#181815';
+              lCtx.fillStyle = '#1d1d1f';
               lCtx.fillText('Cerah', cx, midY - 7);
               lCtx.textAlign = 'right';
               lCtx.fillStyle = '#ffffff';
               lCtx.fillText('Gelap', cx + rx - 6, midY + 12);
             } else if (rx < 60) {
-              lCtx.fillStyle = '#181815';
+              lCtx.fillStyle = '#1d1d1f';
               lCtx.textAlign = dir < 0 ? 'left' : 'right';
               lCtx.fillText('Cerah', dir < 0 ? cx - rx + 6 : cx + rx - 6, midY - 6);
               lCtx.fillStyle = '#ffffff';
@@ -3275,7 +3294,7 @@
               lCtx.fillText('Gelap', dir < 0 ? cx + rx - 6 : cx - rx + 6, midY + 13);
             } else {
               lCtx.textAlign = 'center';
-              lCtx.fillStyle = '#181815';
+              lCtx.fillStyle = '#1d1d1f';
               lCtx.fillText('Cerah', cx + dir * rx * 0.45, midY - 5);
               lCtx.fillStyle = '#ffffff';
               lCtx.fillText('Gelap', cx - dir * rx * 0.52, midY + 13);
@@ -3538,7 +3557,7 @@
         pgCtx.fillRect(0, 0, w, h);
 
         // Grid kejuruteraan halus
-        pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.055)';
+        pgCtx.strokeStyle = 'rgba(0, 102, 204, 0.055)';
         pgCtx.lineWidth = 1;
         for (let x = 0; x < w; x += 28) { pgCtx.beginPath(); pgCtx.moveTo(x, 0); pgCtx.lineTo(x, h); pgCtx.stroke(); }
         for (let y = 0; y < h; y += 28) { pgCtx.beginPath(); pgCtx.moveTo(0, y); pgCtx.lineTo(w, y); pgCtx.stroke(); }
@@ -3579,7 +3598,7 @@
 
         if (practiceState.showGrid) {
           pgCtx.save();
-          pgCtx.strokeStyle = '#1d4ed8';
+          pgCtx.strokeStyle = '#0066cc';
           pgCtx.lineWidth = 1.3;
           pgCtx.setLineDash([7, 5]);
           pgCtx.beginPath(); pgCtx.moveTo(0, guY); pgCtx.lineTo(w, guY); pgCtx.stroke();
@@ -3614,7 +3633,7 @@
           const guTextW = pgCtx.measureText(guText).width + 10;
           pgCtx.fillStyle = 'rgba(255, 255, 255, 0.88)';
           pgCtx.fillRect(w * 0.5 - guTextW * 0.5, guY - 22, guTextW, 16);
-          pgCtx.fillStyle = '#1d4ed8';
+          pgCtx.fillStyle = '#0066cc';
           pgCtx.textAlign = 'center';
           pgCtx.fillText(guText, w * 0.5, guY - 9);
 
@@ -3628,7 +3647,7 @@
           const cx = w * 0.5;
           const ghostRay = (a, b) => {
             pgCtx.save();
-            pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.22)';
+            pgCtx.strokeStyle = 'rgba(0, 102, 204, 0.22)';
             pgCtx.lineWidth = 1;
             pgCtx.setLineDash([3, 4]);
             pgCtx.beginPath(); pgCtx.moveTo(a.x, a.y); pgCtx.lineTo(b.x, b.y); pgCtx.stroke();
@@ -3636,7 +3655,7 @@
           };
           const ghostEdge = (a, b) => {
             pgCtx.save();
-            pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.42)';
+            pgCtx.strokeStyle = 'rgba(0, 102, 204, 0.42)';
             pgCtx.lineWidth = 1.5;
             pgCtx.setLineDash([5, 4]);
             pgCtx.beginPath(); pgCtx.moveTo(a.x, a.y); pgCtx.lineTo(b.x, b.y); pgCtx.stroke();
@@ -3655,7 +3674,7 @@
               : [cBot, lBot, bBot, { x: bBot.x + shiftX, y: bBot.y + shiftY }, { x: lBot.x + shiftX, y: lBot.y + shiftY }, { x: cBot.x + shiftX, y: cBot.y + shiftY }];
             void poly;
             pgCtx.save();
-            pgCtx.fillStyle = 'rgba(24, 24, 21, 0.07)';
+            pgCtx.fillStyle = 'rgba(29, 29, 31, 0.07)';
             pgCtx.strokeStyle = 'rgba(168, 70, 11, 0.32)';
             pgCtx.lineWidth = 1.1;
             pgCtx.setLineDash([4, 4]);
@@ -3826,28 +3845,28 @@
           ctx.lineWidth = 18;
         } else if (tool === 'guide') {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
-          ctx.fillStyle = 'rgba(29, 78, 216, 0.45)';
+          ctx.strokeStyle = 'rgba(0, 102, 204, 0.45)';
+          ctx.fillStyle = 'rgba(0, 102, 204, 0.45)';
           ctx.lineWidth = 1.4;
         } else if (tool === 'object') {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = '#181815';
-          ctx.fillStyle = '#181815';
+          ctx.strokeStyle = '#1d1d1f';
+          ctx.fillStyle = '#1d1d1f';
           ctx.lineWidth = 3.2;
         } else if (tool === 'ruler') {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = '#181815';
-          ctx.fillStyle = '#181815';
+          ctx.strokeStyle = '#1d1d1f';
+          ctx.fillStyle = '#1d1d1f';
           ctx.lineWidth = 2.6;
         } else if (tool === 'shade-mid') {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = 'rgba(24, 24, 21, 0.16)';
-          ctx.fillStyle = 'rgba(24, 24, 21, 0.16)';
+          ctx.strokeStyle = 'rgba(29, 29, 31, 0.16)';
+          ctx.fillStyle = 'rgba(29, 29, 31, 0.16)';
           ctx.lineWidth = 10;
         } else {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = 'rgba(24, 24, 21, 0.34)';
-          ctx.fillStyle = 'rgba(24, 24, 21, 0.34)';
+          ctx.strokeStyle = 'rgba(29, 29, 31, 0.34)';
+          ctx.fillStyle = 'rgba(29, 29, 31, 0.34)';
           ctx.lineWidth = 14;
         }
       }
@@ -4125,13 +4144,13 @@
                 score++;
                 btn.classList.add('is-correct');
                 expDiv.className = 'quiz-exp';
-                expDiv.style.cssText = 'border-color:#1b6b46; background:rgba(27,107,70,0.08); color:#181815;';
+                expDiv.style.cssText = 'border-color:#1b6b46; background:rgba(27,107,70,0.08); color:#1d1d1f;';
                 expDiv.textContent = `Tepat. ${item.exp}`;
               } else {
                 btn.classList.add('is-wrong');
                 optsDiv.children[item.ans].classList.add('is-correct');
                 expDiv.className = 'quiz-exp';
-                expDiv.style.cssText = 'border-color:#a8460b; background:rgba(168,70,11,0.08); color:#181815;';
+                expDiv.style.cssText = 'border-color:#a8460b; background:rgba(168,70,11,0.08); color:#1d1d1f;';
                 expDiv.textContent = `Kurang tepat. ${item.exp}`;
               }
               expDiv.hidden = false;
@@ -4141,8 +4160,8 @@
               if (answered === quizData.length) {
                 quizSummary.hidden = false;
                 const tp = score === 6 ? 'TP 6' : (score >= 5 ? 'TP 5' : (score >= 3 ? 'TP 4' : 'TP 3'));
-                const tpColor = score >= 5 ? '#1b6b46' : (score >= 3 ? '#1d4ed8' : '#a8460b');
-                const tpBg = score >= 5 ? 'rgba(27, 107, 70, 0.08)' : (score >= 3 ? 'rgba(29, 78, 216, 0.07)' : 'rgba(168, 70, 11, 0.08)');
+                const tpColor = score >= 5 ? '#1b6b46' : (score >= 3 ? '#0066cc' : '#a8460b');
+                const tpBg = score >= 5 ? 'rgba(27, 107, 70, 0.08)' : (score >= 3 ? 'rgba(0, 102, 204, 0.08)' : 'rgba(168, 70, 11, 0.08)');
                 quizSummary.style.borderColor = tpColor;
                 quizSummary.style.background = tpBg;
                 const quizTPBadge = document.getElementById('quizTPBadge');
@@ -4184,7 +4203,7 @@
           peerFeedbackBox.textContent = 'Bagus! Kesan pencahayaan telah dipertimbangkan (TP 5). Perkemas garisan objek dan padam garisan binaan berlebihan untuk mencapai TP 6.';
         } else {
           peerTPBadge.textContent = 'Perlu Bimbingan';
-          peerTPBadge.style.cssText = 'background:#1d4ed8; color:#ffffff; border-color:#1d4ed8;';
+          peerTPBadge.style.cssText = 'background:#0066cc; color:#ffffff; border-color:#0066cc;';
           peerFeedbackBox.textContent = 'Bantu rakan menyemak ketepatan garisan menuju Titik Lenyap dan konsistensi arah sumber cahaya.';
         }
       }
