@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+<html lang="ms" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>eModul 2.4 Lukisan Perspektif — Reka Cipta Tingkatan 4</title>
+  <meta name="description" content="Modul pembelajaran interaktif Reka Cipta Tingkatan 4 bagi topik 2.4 Lukisan Perspektif: 1, 2 dan 3 titik lenyap, simulator cahaya dan bayang, video tunjuk cara, kuiz serta semakan PAK-21.">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta property="og:title" content="eModul 2.4 Lukisan Perspektif — Reka Cipta Tingkatan 4">
+  <meta property="og:description" content="Pelajari teknik lukisan perspektif satu, dua dan tiga titik menggunakan Garis Ufuk, Titik Lenyap serta aplikasi ton cahaya dan bayang secara interaktif.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23181815'/%3E%3Cpath d='M16 5L6 10.5v11L16 27l10-5.5v-11L16 5z' fill='none' stroke='%23f5f4ef' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 27V16M16 16L6 10.5M16 16l10-5.5' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('m-enter');
+    setTimeout(function () { document.documentElement.classList.add('m-enter-done'); }, 700);
+  </script>
+  <style>
+    :root {
+      --g-main: #f5f4ef;
+      --g-alt: #eae8e0;
+      --g-surface: #ffffff;
+      --g-dark: #17181b;
+      --g-dark-surface: #202227;
+      --ink: #181815;
+      --muted: #5b5950;
+      --ink-dark-bg: #f5f4ef;
+      --muted-dark-bg: #b4b1a6;
+      --line: rgba(24, 24, 21, 0.14);
+      --line-strong: rgba(24, 24, 21, 0.28);
+      --line-dark: rgba(245, 244, 239, 0.16);
+      --action: #1d4ed8;
+      --action-hover: #163db0;
+      --action-ink: #ffffff;
+      --vermilion: #a8460b;
+      --pine: #1b6b46;
+      --danger: #b42318;
+
+      --r-sm: 4px;
+      --r-md: 6px;
+      --r-lg: 8px;
+      --r-btn: 4px;
+
+      --nav: 72px;
+      --gut: 80px;
+      --gap: 24px;
+      --btn-h: 44px;
+
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      margin: 0;
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav) + 16px);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--g-main);
+      color: var(--ink);
+      font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(29, 78, 216, 0.16);
+      color: var(--ink);
+    }
+
+    img, svg, canvas, iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--action);
+      outline-offset: 2px;
+      transition: none;
+    }
+
+    .band--dark :focus-visible {
+      outline-color: #93c5fd;
+    }
+
+    .mono {
+      font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: min(100% - 2 * var(--gut), 1280px);
+      margin-inline: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: var(--gut);
+      z-index: 100;
+      padding: 10px 16px;
+      background: var(--ink);
+      color: var(--g-main);
+      border-radius: var(--r-btn);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* ==================== FIXED OPAQUE HEADER ==================== */
+    header.nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--nav);
+      background: var(--g-main);
+      border-bottom: 1px solid var(--line);
+      z-index: 40;
+    }
+
+    .nav__inner {
+      min-height: var(--nav);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .nav__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .nav__mark {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      background: var(--ink);
+      color: var(--g-main);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav__title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .nav__sub {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav__word {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 2px;
+      white-space: nowrap;
+      transition: color 150ms var(--ease);
+    }
+
+    .nav__word::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 1px;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 150ms var(--ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav__word:hover {
+        color: var(--ink);
+      }
+      .nav__word:hover::after {
+        transform: scaleX(1);
+      }
+    }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav__toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-btn);
+      background: var(--g-surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Mobile Full-Screen Sheet */
+    .mobile-sheet {
+      position: fixed;
+      inset: var(--nav) 0 0 0;
+      background: var(--g-main);
+      border-top: 1px solid var(--line);
+      z-index: 39;
+      padding: 20px var(--gut) 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+    .mobile-sheet[hidden] {
+      display: none;
+    }
+    .mobile-sheet__list {
+      display: flex;
+      flex-direction: column;
+    }
+    .mobile-sheet__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .mobile-sheet__meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ==================== BUTTONS & LINKS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: var(--btn-h);
+      padding: 0 22px;
+      border-radius: var(--r-btn);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .btn--primary {
+      background: var(--action);
+      color: var(--action-ink);
+      border-color: var(--action);
+    }
+
+    .btn--secondary {
+      background: var(--g-surface);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .btn--dark-ghost {
+      background: transparent;
+      color: var(--ink-dark-bg);
+      border-color: var(--line-dark);
+    }
+
+    .m-arrow {
+      transition: transform 150ms var(--ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn--primary:hover {
+        background: var(--action-hover);
+        border-color: var(--action-hover);
+      }
+      .btn--primary:hover .m-arrow {
+        transform: translateX(3px);
+      }
+      .btn--secondary:hover {
+        background: var(--g-alt);
+        border-color: var(--ink);
+      }
+      .btn--dark-ghost:hover {
+        background: rgba(245, 244, 239, 0.08);
+        border-color: rgba(245, 244, 239, 0.45);
+      }
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.985);
+      transition-duration: 90ms;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--action);
+      border-bottom: 1px solid rgba(29, 78, 216, 0.35);
+      padding-bottom: 1px;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .link:hover {
+        color: var(--action-hover);
+        border-bottom-color: var(--action-hover);
+      }
+    }
+
+    /* ==================== BANDS & SECTION STRUCTURE ==================== */
+    .band {
+      padding: 88px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .band--main {
+      background: var(--g-main);
+    }
+
+    .band--alt {
+      background: var(--g-alt);
+    }
+
+    .band--dark {
+      background: var(--g-dark);
+      color: var(--ink-dark-bg);
+      border-top-color: var(--line-dark);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--gap);
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-head__title {
+      grid-column: span 7;
+    }
+
+    .section-head__desc {
+      grid-column: span 5;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .band--dark .section-head__desc {
+      color: var(--muted-dark-bg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .band--dark .eyebrow {
+      color: var(--muted-dark-bg);
+    }
+
+    .eyebrow__code {
+      padding: 3px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--g-surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .band--dark .eyebrow__code {
+      background: var(--g-dark-surface);
+      border-color: var(--line-dark);
+      color: var(--ink-dark-bg);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(28px, 2.8vw, 40px);
+    }
+
+    h3 {
+      font-size: clamp(20px, 1.8vw, 24px);
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      padding-top: calc(var(--nav) + 40px);
+      padding-bottom: 48px;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--g-main);
+    }
+
+    .hero__grid {
+      align-items: center;
+      flex: 1;
+      padding: 16px 0 36px;
+    }
+
+    .hero__copy {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      border-left: 2px solid var(--action);
+      padding-left: 12px;
+    }
+
+    .hero__h1 {
+      font-size: clamp(40px, 5vw, 64px);
+      line-height: 1.04;
+      letter-spacing: -0.038em;
+      color: var(--ink);
+    }
+
+    .hero__lead {
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      max-width: 48ch;
+    }
+
+    .hero__stage {
+      grid-column: span 7;
+    }
+
+    .plate {
+      background: var(--g-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+
+    .plate__bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #faf9f6;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .plate__canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #ffffff;
+    }
+
+    .plate__canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero__facts {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-cell {
+      padding: 18px 20px 18px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 20px;
+    }
+    .fact-cell:first-child {
+      padding-left: 0;
+    }
+    .fact-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .fact-cell__num {
+      font-size: 13px;
+      color: var(--action);
+      margin-bottom: 4px;
+    }
+    .fact-cell__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .fact-cell__sub {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Hero Entrance Animation (once on load) */
+    html.m-enter .hero[data-enter] .hero__meta,
+    html.m-enter .hero[data-enter] .hero__h1,
+    html.m-enter .hero[data-enter] .hero__lead,
+    html.m-enter .hero[data-enter] .btn-row {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    html.m-enter .hero[data-enter] .hero__stage {
+      opacity: 0.96;
+      transform: scale(0.985);
+    }
+
+    html.m-enter.m-enter-done .hero[data-enter] .hero__meta,
+    html.m-enter.m-enter-done .hero[data-enter] .hero__h1,
+    html.m-enter.m-enter-done .hero[data-enter] .hero__lead,
+    html.m-enter.m-enter-done .hero[data-enter] .btn-row,
+    html.m-enter.m-enter-done .hero[data-enter] .hero__stage {
+      opacity: 1;
+      transform: none;
+      transition: opacity 650ms var(--ease-enter), transform 750ms var(--ease-enter);
+    }
+
+    html.m-enter.m-enter-done .hero[data-enter] .hero__lead { transition-delay: 80ms; }
+    html.m-enter.m-enter-done .hero[data-enter] .btn-row { transition-delay: 140ms; }
+    html.m-enter.m-enter-done .hero[data-enter] .hero__stage { transition-delay: 60ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html.m-enter .hero[data-enter] .hero__meta,
+      html.m-enter .hero[data-enter] .hero__h1,
+      html.m-enter .hero[data-enter] .hero__lead,
+      html.m-enter .hero[data-enter] .btn-row,
+      html.m-enter .hero[data-enter] .hero__stage {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ==================== CARDS & PANELS ==================== */
+    .panel {
+      background: var(--g-surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-lg);
+      padding: 28px;
+    }
+
+    .panel--compact {
+      padding: 20px;
+    }
+
+    .band--dark .panel {
+      background: var(--g-dark-surface);
+      border-color: var(--line-dark);
+      color: var(--ink-dark-bg);
+    }
+
+    .linked-card {
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .linked-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(245, 244, 239, 0.36);
+      }
+    }
+
+    /* Segmented Tabs / Controls */
+    .seg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--g-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      padding: 4px;
+      gap: 8px;
+    }
+
+    .seg__btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .seg__btn[aria-selected="true"],
+    .seg__btn.is-active {
+      background: var(--ink);
+      color: var(--g-main);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(24, 24, 21, 0.2);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      margin-top: -7px;
+      border-radius: 50%;
+      background: var(--action);
+      border: 2px solid var(--g-surface);
+      box-shadow: 0 0 0 1px var(--ink);
+      transition: transform 120ms var(--ease);
+    }
+    input[type="range"].vermilion-slider::-webkit-slider-thumb {
+      background: var(--vermilion);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* ==================== SECTION 01: SET INDUKSI ==================== */
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      background: #ffffff;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--vermilion);
+      cursor: ew-resize;
+      z-index: 4;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(24, 24, 21, 0.25);
+    }
+
+    .rangsangan-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+      cursor: pointer;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .rangsangan-btn:hover {
+      border-color: var(--line-strong);
+      background: #ffffff;
+    }
+    .rangsangan-btn__q {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .rangsangan-btn__a {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--action);
+      background: rgba(29, 78, 216, 0.05);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .rangsangan-btn__a[hidden] {
+      display: none;
+    }
+
+    .keyword-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .keyword-tag {
+      padding: 5px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--g-main);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+      margin-top: 24px;
+    }
+
+    .term-code {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid;
+      margin-bottom: 14px;
+    }
+
+    /* ==================== SECTION 02: JENIS PERSPEKTIF ==================== */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--g-alt);
+    }
+
+    .ptab-btn {
+      min-height: 52px;
+      padding: 12px 18px;
+      border: none;
+      border-right: 1px solid var(--line);
+      background: transparent;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .ptab-btn:last-child {
+      border-right: none;
+    }
+    .ptab-btn[aria-selected="true"] {
+      background: var(--g-surface);
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--action);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .spec-cell {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+    }
+    .spec-cell__label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-cell__val {
+      font-size: 16px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .ptab-panel {
+      padding: 28px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 16px;
+    }
+    table.spec-table th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--g-main);
+    }
+    table.spec-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--ink);
+    }
+    table.spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==================== SECTION 03 & 04: SIMULATORS ==================== */
+    .sim-canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-md);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .sim-canvas-box canvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .sim-tip {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--g-main);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .step-bar {
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .step-bar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .preset-angles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .step-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--g-surface);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+    .step-pill.is-active {
+      background: var(--action);
+      border-color: var(--action);
+      color: #ffffff;
+    }
+
+    .tone-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+    }
+
+    .tone-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-strong);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ==================== SECTION 05: VIDEO (DARK BAND) ==================== */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      background: #0d0e11;
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--line-dark);
+      background: #141518;
+      color: var(--ink-dark-bg);
+      font-size: 16px;
+    }
+    .field-input::placeholder {
+      color: var(--muted-dark-bg);
+    }
+
+    /* ==================== SECTION 06: LATIHAN LUKISAN PERSPEKTIF ==================== */
+    .draw-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .draw-toolbar__group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .draw-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-btn);
+      background: var(--g-surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .draw-tool-btn:hover:not(:disabled) {
+        background: var(--g-alt);
+        border-color: var(--ink);
+      }
+    }
+
+    .draw-tool-btn[aria-pressed="true"],
+    .draw-tool-btn.is-active {
+      background: var(--ink);
+      color: var(--g-main);
+      border-color: var(--ink);
+    }
+
+    .draw-tool-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .draw-toast {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      background: var(--ink);
+      color: var(--g-main);
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .draw-toast[hidden] {
+      display: none;
+    }
+
+    .draw-controls {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+    }
+
+    .draw-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .draw-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--action);
+      flex-shrink: 0;
+    }
+
+    .guide-step {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+    }
+
+    .guide-step__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guide-step__desc {
+      margin-top: 4px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ==================== SECTION 07: KUIZ & PAK-21 ==================== */
+    .quiz-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--g-alt);
+      overflow: hidden;
+    }
+    .quiz-progress__fill {
+      height: 100%;
+      width: 0%;
+      background: var(--action);
+      transition: width 240ms var(--ease);
+    }
+
+    .quiz-item {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      background: var(--g-surface);
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--action);
+    }
+    .quiz-opt.is-correct {
+      background: rgba(27, 107, 70, 0.1);
+      border-color: var(--pine);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .quiz-opt.is-wrong {
+      background: rgba(180, 35, 24, 0.08);
+      border-color: var(--danger);
+      color: var(--ink);
+    }
+
+    .quiz-exp {
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      font-size: 16px;
+      line-height: 1.5;
+      border-left: 3px solid;
+    }
+
+    .peer-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      background: var(--g-main);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .peer-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--pine);
+      flex-shrink: 0;
+    }
+
+    .tp-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--line-strong);
+      background: var(--g-alt);
+      color: var(--ink);
+    }
+
+    /* ==================== FOOTER ==================== */
+    footer.closing {
+      background: var(--g-alt);
+      border-top: 1px solid var(--line-strong);
+      padding: 48px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer__links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+    }
+    .footer__links a:hover {
+      color: var(--ink);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 1023px) {
+      :root {
+        --gut: 48px;
+      }
+      .nav__links {
+        display: none;
+      }
+      .nav__toggle {
+        display: inline-flex;
+      }
+      .hero__copy,
+      .hero__stage,
+      .section-head__title,
+      .section-head__desc,
+      .col-span-3,
+      .col-span-7,
+      .col-span-5,
+      .col-span-8,
+      .col-span-4 {
+        grid-column: span 12 !important;
+      }
+      .hero__facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .fact-cell:nth-child(2n + 1) {
+        padding-left: 0;
+      }
+      .fact-cell:nth-child(2n) {
+        border-right: none;
+        padding-right: 0;
+      }
+      .fact-cell:nth-child(1),
+      .fact-cell:nth-child(2) {
+        border-bottom: 1px solid var(--line);
+      }
+      .term-grid,
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 639px) {
+      :root {
+        --nav: 56px;
+        --gut: 24px;
+        --gap: 12px;
+      }
+      .nav__inner {
+        gap: 10px;
+        padding-block: 6px;
+      }
+      .nav__brand {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 10px;
+      }
+      .nav__brand > span:last-child {
+        min-width: 0;
+      }
+      .nav__title {
+        font-size: 14px;
+      }
+      .nav__sub {
+        display: none;
+      }
+      .nav__actions .btn {
+        display: none;
+      }
+      .hero {
+        padding-top: calc(var(--nav) + 24px);
+      }
+      .hero__facts {
+        grid-template-columns: 1fr;
+      }
+      .fact-cell {
+        padding: 14px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .fact-cell:last-child {
+        border-bottom: none;
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+      .band {
+        padding: 56px 0;
+      }
+      .panel,
+      .ptab-panel {
+        padding: 20px;
+      }
+      .step-bar__actions {
+        width: 100%;
+        flex: 1 1 auto;
+      }
+      .step-bar__actions .btn {
+        flex: 1 1 110px;
+      }
+      .preset-angles {
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      }
+      .tab-bar,
+      .spec-grid,
+      .quiz-opts {
+        grid-template-columns: 1fr;
+      }
+      .ptab-btn {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .ptab-btn:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .col-span-3 { grid-column: span 3; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-12 { grid-column: span 12; }
+
+    .stack-sm { display: flex; flex-direction: column; gap: 12px; }
+    .stack-md { display: flex; flex-direction: column; gap: 20px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 28px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== FIXED DRAFTING HEADER ==================== -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="skip-link" href="#utama">Langkau ke kandungan</a>
+
+      <a href="#utama" class="nav__brand">
+        <span class="nav__mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke-linejoin="round"/>
+            <path d="M12 22V12M12 12L3 7M12 12l9-5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>
+          <span class="nav__title">eModul 2.4 Lukisan Perspektif</span>
+          <span class="nav__sub">Reka Cipta Tingkatan 4</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Navigasi Utama">
+        <a href="#pengenalan" class="nav__word">Konsep</a>
+        <a href="#jenis-perspektif" class="nav__word">Perspektif</a>
+        <a href="#simulator" class="nav__word">Simulator</a>
+        <a href="#cahaya-bayang" class="nav__word">Cahaya</a>
+        <a href="#video" class="nav__word">Video</a>
+        <a href="#latihan" class="nav__word">Latihan</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="#kuiz" class="btn btn--secondary">Kuiz &amp; PAK-21</a>
+        <button id="mobileMenuBtn" class="nav__toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Full-Screen Navigation Sheet -->
+  <div id="mobileMenu" class="mobile-sheet" role="dialog" aria-modal="true" aria-label="Menu navigasi" hidden>
+    <nav class="mobile-sheet__list" aria-label="Menu mudah alih">
+      <a href="#utama" class="mobile-sheet__link"><span>Utama</span><span class="mobile-sheet__meta mono">00</span></a>
+      <a href="#pengenalan" class="mobile-sheet__link"><span>Set Induksi &amp; Konsep Asas</span><span class="mobile-sheet__meta mono">01</span></a>
+      <a href="#jenis-perspektif" class="mobile-sheet__link"><span>Jenis Perspektif (1, 2 &amp; 3 Titik)</span><span class="mobile-sheet__meta mono">02</span></a>
+      <a href="#simulator" class="mobile-sheet__link"><span>Simulator Perspektif</span><span class="mobile-sheet__meta mono">03</span></a>
+      <a href="#cahaya-bayang" class="mobile-sheet__link"><span>Cahaya &amp; Ton Bayang</span><span class="mobile-sheet__meta mono">04</span></a>
+      <a href="#video" class="mobile-sheet__link"><span>Video Pembelajaran</span><span class="mobile-sheet__meta mono">05</span></a>
+      <a href="#latihan" class="mobile-sheet__link"><span>Latihan Lukisan Perspektif</span><span class="mobile-sheet__meta mono">06</span></a>
+      <a href="#kuiz" class="mobile-sheet__link"><span>Kuiz &amp; Semakan PAK-21</span><span class="mobile-sheet__meta mono">07</span></a>
+    </nav>
+    <div style="padding-top: 24px;">
+      <a href="#kuiz" class="btn btn--primary mobile-sheet-cta" style="width: 100%;">Buka Kuiz &amp; Semakan PAK-21</a>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ==================== HERO SECTION (UTAMA) ==================== -->
+    <section id="utama" class="hero" data-enter tabindex="-1" aria-labelledby="heroHeading">
+      <div class="wrap grid hero__grid">
+        <div class="hero__copy">
+          <div class="hero__meta mono">2.4 • Reka Cipta Tingkatan 4</div>
+          <h1 id="heroHeading" class="hero__h1">Lukisan Perspektif</h1>
+          <p class="hero__lead">
+            Pelajari teknik menghasilkan lukisan perspektif satu titik, dua titik, dan tiga titik dengan tepat menggunakan Garis Ufuk (GU) dan Titik Lenyap (TL), serta aplikasi konsep pencahayaan dan ton bayang secara interaktif.
+          </p>
+          <div class="btn-row">
+            <a href="#pengenalan" class="btn btn--primary">
+              <span>Mula Belajar</span>
+              <svg class="m-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#simulator" class="btn btn--secondary">Buka Simulator</a>
+          </div>
+        </div>
+
+        <div class="hero__stage">
+          <div class="plate">
+            <div class="plate__bar">
+              <span class="mono">RAJAH TEKNIKAL • 2 TITIK LENYAP</span>
+              <span class="mono" style="color: var(--action); white-space: nowrap;">GU + TL1 + TL2</span>
+            </div>
+            <div class="plate__canvas-wrap">
+              <canvas id="heroDraftCanvas" role="img" aria-label="Unjuran lukisan perspektif dua titik interaktif dengan Garis Ufuk dan Titik Lenyap"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero__facts">
+          <div class="fact-cell">
+            <div class="fact-cell__num mono">01 • KAEDAH</div>
+            <div class="fact-cell__title">3 Jenis Perspektif</div>
+            <div class="fact-cell__sub">1 Titik, 2 Titik &amp; 3 Titik</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__num mono">02 • TON CAHAYA</div>
+            <div class="fact-cell__title">3 Objek Geometri</div>
+            <div class="fact-cell__sub">Kubus, Piramid &amp; Silinder</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__num mono">03 • DEMONSTRASI</div>
+            <div class="fact-cell__title">4 Video Tunjuk Cara</div>
+            <div class="fact-cell__sub">Langkah 1, 2, 3 Titik &amp; Asas</div>
+          </div>
+          <div class="fact-cell">
+            <div class="fact-cell__num mono">04 • PENTAKSIRAN</div>
+            <div class="fact-cell__title">Kuiz &amp; PAK-21</div>
+            <div class="fact-cell__sub">Semakan TP 5 &amp; TP 6</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 01: SET INDUKSI & KONSEP ASAS ==================== -->
+    <section id="pengenalan" class="band band--alt" aria-labelledby="heading01">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-head__title">
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 01</span><span>Aktiviti Set Induksi</span></div>
+            <h2 id="heading01">Set Induksi &amp; Konsep Asas</h2>
+          </div>
+          <p class="section-head__desc">
+            Bandingkan pandangan rata 2D dengan lukisan perspektif 3D berbayang di bawah, kemudian fahami tiga istilah asas utama sebelum mula melakar.
+          </p>
+        </div>
+
+        <div class="panel stack-lg">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 18px;">
+            <div>
+              <div class="mono" style="font-size: 13px; color: var(--vermilion);">PERBANDINGAN VISUAL</div>
+              <h3 style="margin-top: 4px;">Pandangan Rata 2D vs Lukisan Perspektif 3D Berbayang</h3>
+            </div>
+            <div class="seg" role="group" aria-label="Mod perbandingan 2D dan 3D">
+              <button id="btnCompare2D" type="button" class="seg__btn" aria-pressed="false">2D Rata</button>
+              <button id="btnCompareSplit" type="button" class="seg__btn is-active" aria-pressed="true">Banding</button>
+              <button id="btnCompare3D" type="button" class="seg__btn" aria-pressed="false">3D Berbayang</button>
+            </div>
+          </div>
+
+          <div class="grid" style="align-items: start;">
+            <div class="col-span-7 stack-sm">
+              <div id="compareStage" class="compare-stage">
+                <!-- Lapisan Bawah: 3D Perspektif Berbayang -->
+                <svg viewBox="0 0 640 400" style="width: 100%; height: 100%;" aria-label="Lukisan Perspektif 3D Berbayang">
+                  <rect width="640" height="230" fill="#faf9f6"/>
+                  <rect y="230" width="640" height="170" fill="#eae8e0"/>
+                  <line x1="0" y1="230" x2="640" y2="230" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+                  <!-- Sumber Cahaya -->
+                  <circle cx="96" cy="72" r="36" fill="rgba(168, 70, 11, 0.14)"/>
+                  <circle cx="96" cy="72" r="14" fill="#a8460b"/>
+                  <text x="96" y="126" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">Sumber Cahaya</text>
+                  <!-- Bayang Jatuh -->
+                  <polygon points="320,335 455,284.4 570,315 435,368" fill="rgba(24, 24, 21, 0.22)"/>
+                  <!-- Garisan Binaan ke TL1 & TL2 -->
+                  <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
+                    <line x1="40" y1="230" x2="320" y2="105"/><line x1="40" y1="230" x2="320" y2="335"/>
+                    <line x1="600" y1="230" x2="320" y2="105"/><line x1="600" y1="230" x2="320" y2="335"/>
+                  </g>
+                  <circle cx="40" cy="230" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="40" y="214" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
+                  <circle cx="600" cy="230" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="600" y="214" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
+                  <!-- Bongkah 3D -->
+                  <polygon points="195,160.8 320,105 320,335 195,288.1" fill="#dbeafe" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+                  <polygon points="320,105 455,165.3 455,284.4 320,335" fill="#7c8594" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Label Penunjuk -->
+                  <rect x="408" y="16" width="216" height="30" rx="4" fill="#ffffff" stroke="rgba(24,24,21,0.22)"/>
+                  <text x="516" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">3D Perspektif + Bayang</text>
+                </svg>
+
+                <!-- Lapisan Atas: 2D Rata -->
+                <div id="compareOverlay" style="position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 50% 0 0); background: #ffffff;">
+                  <svg viewBox="0 0 640 400" style="width: 100%; height: 100%;" aria-label="Pandangan Rata 2D">
+                    <rect width="640" height="400" fill="#ffffff"/>
+                    <line x1="60" y1="320" x2="580" y2="320" stroke="#9b988e" stroke-width="2"/>
+                    <rect x="200" y="110" width="240" height="210" fill="#eae8e0" stroke="#181815" stroke-width="2.4"/>
+                    <rect x="16" y="16" width="196" height="30" rx="4" fill="#f5f4ef" stroke="rgba(24,24,21,0.22)"/>
+                    <text x="114" y="36" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#181815">Pandangan Rata 2D</text>
+                  </svg>
+                </div>
+
+                <!-- Garis Pemisah Boleh Seret -->
+                <div id="compareDivider" class="compare-divider" style="left: 50%;" aria-hidden="true">
+                  <div class="compare-handle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-4 3 4 3m8-6l4 3-4 3"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <label for="compareSlider" class="mono" style="font-size: 13px; color: var(--muted); white-space: nowrap;">2D Rata</label>
+                <input id="compareSlider" type="range" min="0" max="100" value="50" class="vermilion-slider" aria-label="Slider perbandingan 2D dan 3D">
+                <span class="mono" style="font-size: 13px; color: var(--action); white-space: nowrap;">3D Perspektif</span>
+              </div>
+            </div>
+
+            <div class="col-span-5 stack-md">
+              <div class="stack-sm">
+                <h4 style="font-size: 17px;">Soalan Rangsangan (Klik untuk Jawapan)</h4>
+
+                <button type="button" class="rangsangan-btn" aria-expanded="false">
+                  <span class="rangsangan-btn__q">
+                    <span>1. Apakah perbezaan visual antara Gambar 1 (2D) dan Gambar 2 (3D)?</span>
+                    <span class="mono" style="color: var(--action); font-size: 16px;" aria-hidden="true">+</span>
+                  </span>
+                  <div class="rangsangan-btn__a" hidden>
+                    Gambar 2D hanya menunjukkan permukaan rata (lebar &amp; tinggi), manakala Gambar 3D perspektif memaparkan <strong>kedalaman ruang</strong>, sisi mengecil ke <strong>Titik Lenyap</strong>, serta kesan <strong>cahaya &amp; bayang</strong>.
+                  </div>
+                </button>
+
+                <button type="button" class="rangsangan-btn" aria-expanded="false">
+                  <span class="rangsangan-btn__q">
+                    <span>2. Gambar manakah kelihatan lebih realistik dan mempunyai kedalaman ruang?</span>
+                    <span class="mono" style="color: var(--action); font-size: 16px;" aria-hidden="true">+</span>
+                  </span>
+                  <div class="rangsangan-btn__a" hidden>
+                    <strong>Gambar 2 (3D Perspektif)</strong> kelihatan lebih <strong>realistik</strong> kerana ia meniru cara mata manusia melihat objek sebenar yang mengecil apabila semakin jauh.
+                  </div>
+                </button>
+
+                <button type="button" class="rangsangan-btn" aria-expanded="false">
+                  <span class="rangsangan-btn__q">
+                    <span>3. Dari arah manakah cahaya datang dalam Gambar 2?</span>
+                    <span class="mono" style="color: var(--action); font-size: 16px;" aria-hidden="true">+</span>
+                  </span>
+                  <div class="rangsangan-btn__a" hidden>
+                    Cahaya datang dari <strong>kiri atas</strong>, menyebabkan permukaan kiri menjadi cerah, permukaan kanan gelap, dan bayang jatuh ke arah kanan.
+                  </div>
+                </button>
+              </div>
+
+              <div>
+                <div class="mono" style="font-size: 13px; color: var(--muted);">KATA KUNCI PENTING</div>
+                <div class="keyword-list">
+                  <span class="keyword-tag">Kedalaman</span>
+                  <span class="keyword-tag">Titik Lenyap</span>
+                  <span class="keyword-tag">Realistik</span>
+                  <span class="keyword-tag">Cahaya &amp; Bayang</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Kad Istilah Asas -->
+        <div class="term-grid">
+          <article class="panel">
+            <div class="term-code mono" style="color: var(--action); border-color: rgba(29, 78, 216, 0.35); background: rgba(29, 78, 216, 0.06);">GU</div>
+            <h3>Garis Ufuk (GU)</h3>
+            <p style="margin-top: 8px; color: var(--ink);">
+              Garisan mendatar khayalan yang mewakili <strong>paras mata pemerhati</strong>. Semua Titik Lenyap utama (TL1 &amp; TL2) diletakkan di atas garisan ini.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="term-code mono" style="color: var(--vermilion); border-color: rgba(168, 70, 11, 0.35); background: rgba(168, 70, 11, 0.06);">TL</div>
+            <h3>Titik Lenyap (TL)</h3>
+            <p style="margin-top: 8px; color: var(--ink);">
+              Titik tumpuan tempat semua garisan selari objek yang menjauh bertemu dan kelihatan hilang dari pandangan mata.
+            </p>
+          </article>
+
+          <article class="panel">
+            <div class="term-code mono" style="color: var(--pine); border-color: rgba(27, 107, 70, 0.35); background: rgba(27, 107, 70, 0.06);">GB</div>
+            <h3>Garis Bumi (GB)</h3>
+            <p style="margin-top: 8px; color: var(--ink);">
+              Garisan mendatar di bahagian bawah yang mewakili <strong>permukaan lantai atau tapak</strong> tempat objek diletakkan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 02: JENIS LUKISAN PERSPEKTIF ==================== -->
+    <section id="jenis-perspektif" class="band band--main" aria-labelledby="heading02">
+      <div class="wrap stack-lg">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div class="section-head__title">
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 02</span><span>Rajah Geometri &amp; Konsep</span></div>
+            <h2 id="heading02">Jenis Lukisan Perspektif (1, 2 &amp; 3 Titik)</h2>
+          </div>
+          <p class="section-head__desc">
+            Pilih tab di bawah untuk melihat penerangan lengkap dan rajah geometri tepat bagi Perspektif Satu Titik, Dua Titik, dan Tiga Titik.
+          </p>
+        </div>
+
+        <div class="panel" style="padding: 0; overflow: hidden;">
+          <div class="tab-bar" role="tablist" aria-label="Jenis lukisan perspektif">
+            <button id="ptab-1" type="button" role="tab" aria-selected="true" aria-controls="ptabContent" tabindex="0" data-ptab="1" class="ptab-btn">
+              <span>Perspektif 1 Titik</span>
+              <span class="mono" style="font-size: 13px;">1 TL</span>
+            </button>
+            <button id="ptab-2" type="button" role="tab" aria-selected="false" aria-controls="ptabContent" tabindex="-1" data-ptab="2" class="ptab-btn">
+              <span>Perspektif 2 Titik</span>
+              <span class="mono" style="font-size: 13px;">2 TL</span>
+            </button>
+            <button id="ptab-3" type="button" role="tab" aria-selected="false" aria-controls="ptabContent" tabindex="-1" data-ptab="3" class="ptab-btn">
+              <span>Perspektif 3 Titik</span>
+              <span class="mono" style="font-size: 13px;">3 TL</span>
+            </button>
+          </div>
+          <div id="ptabContent" class="ptab-panel" role="tabpanel" tabindex="0" aria-labelledby="ptab-1"></div>
+        </div>
+
+        <div class="panel stack-sm">
+          <h3>Jadual Perbandingan Ringkas</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Jadual Perbandingan Ringkas">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Aspek</th>
+                  <th>Perspektif 1 Titik</th>
+                  <th>Perspektif 2 Titik</th>
+                  <th>Perspektif 3 Titik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Bilangan TL</strong></td>
+                  <td>1 TL pada GU</td>
+                  <td>2 TL (kiri &amp; kanan pada GU)</td>
+                  <td>3 TL (2 pada GU + 1 atas/bawah)</td>
+                </tr>
+                <tr>
+                  <td><strong>Sudut Pandangan</strong></td>
+                  <td>Hadapan / searas mata</td>
+                  <td>Sudut bucu / menyerong</td>
+                  <td>Mata burung (atas) / Mata cacing (bawah)</td>
+                </tr>
+                <tr>
+                  <td><strong>Garisan Menegak</strong></td>
+                  <td>Kekal tegak &amp; selari</td>
+                  <td>Kekal tegak &amp; selari</td>
+                  <td>Tiada selari; semua menumpu ke TL3</td>
+                </tr>
+                <tr>
+                  <td><strong>Contoh Harian</strong></td>
+                  <td>Jalan raya, koridor, landasan kereta api</td>
+                  <td>Bucu bangunan, perabot, produk kotak</td>
+                  <td>Bangunan pencakar langit, menara</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 03: SIMULATOR PERSPEKTIF INTERAKTIF ==================== -->
+    <section id="simulator" class="band band--alt" aria-labelledby="heading03">
+      <div class="wrap stack-lg">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 03</span><span>Meja Lukisan Interaktif</span></div>
+            <h2 id="heading03">Simulator Lukisan Perspektif Interaktif</h2>
+            <p style="margin-top: 8px; color: var(--muted);">Seret Titik Lenyap (bulatan jingga) secara terus pada kertas lukisan atau ikuti mod Langkah Demi Langkah.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Mod simulator perspektif">
+            <button type="button" data-sim-mode="1" class="seg__btn sim-mode-btn is-active" aria-pressed="true">1 Titik</button>
+            <button type="button" data-sim-mode="2" class="seg__btn sim-mode-btn" aria-pressed="false">2 Titik</button>
+            <button type="button" data-sim-mode="3" class="seg__btn sim-mode-btn" aria-pressed="false">3 Titik</button>
+          </div>
+        </div>
+
+        <div class="grid" style="align-items: start;">
+          <div class="col-span-8 panel panel--compact">
+            <div class="sim-canvas-box">
+              <canvas id="perspectiveCanvas" role="img" aria-label="Kanvas interaktif lukisan perspektif"></canvas>
+            </div>
+            <div class="sim-tip mono">Tip: Seret titik jingga (TL1, TL2, TL3) pada kanvas</div>
+
+            <div class="step-bar">
+              <div style="flex: 1 1 200px; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                  <span id="stepBadge" class="mono" style="font-size: 13px; padding: 3px 8px; border-radius: 3px; background: rgba(29, 78, 216, 0.1); color: var(--action); font-weight: 500;">Langkah 4 / 4</span>
+                  <strong id="stepTitle" style="font-size: 16px;">Kemasan &amp; Bayang</strong>
+                </div>
+                <p id="stepDesc" style="margin-top: 6px; font-size: 16px; color: var(--muted);">Tambahkan ton permukaan lembut pada bongkah agar kedalaman ruang 3D kelihatan jelas dan kemas.</p>
+              </div>
+              <div class="step-bar__actions">
+                <button id="btnPrevStep" type="button" class="btn btn--secondary" style="height: 44px; padding: 0 16px;">Sebelumnya</button>
+                <button id="btnNextStep" type="button" class="btn btn--primary" style="height: 44px; padding: 0 16px;">Seterusnya</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-4 panel stack-md">
+            <h3 style="padding-bottom: 12px; border-bottom: 1px solid var(--line);">Kawalan Simulator</h3>
+
+            <div class="stack-sm">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;">
+                <label for="sliderGU">Ketinggian Garis Ufuk (GU)</label>
+                <span id="valGU" class="mono" style="color: var(--action);">32%</span>
+              </div>
+              <input id="sliderGU" type="range" min="14" max="70" value="32">
+            </div>
+
+            <div class="stack-sm">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;">
+                <label for="sliderTL">Jarak / Kedudukan TL</label>
+                <span id="valTL" class="mono" style="color: var(--vermilion);">50%</span>
+              </div>
+              <input id="sliderTL" type="range" min="15" max="85" value="50" class="vermilion-slider">
+            </div>
+
+            <label style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; font-size: 16px; font-weight: 500;">
+              <span>Tunjuk Label (GU, TL, GB)</span>
+              <input id="toggleLabels" type="checkbox" checked style="width: 18px; height: 18px; accent-color: var(--action);">
+            </label>
+
+            <div class="stack-sm">
+              <div class="mono" style="font-size: 13px; color: var(--muted);">PILIH LANGKAH BINAAN</div>
+              <div class="step-pills">
+                <button type="button" data-step="1" class="step-pill" aria-pressed="false">1. GU &amp; TL</button>
+                <button type="button" data-step="2" class="step-pill" aria-pressed="false">2. Garisan Binaan</button>
+                <button type="button" data-step="3" class="step-pill" aria-pressed="false">3. Garisan Objek</button>
+                <button type="button" data-step="4" class="step-pill is-active" aria-pressed="true">4. Kemasan</button>
+              </div>
+            </div>
+
+            <div class="mono" id="simCoordReadout" style="padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--g-main); font-size: 13px; color: var(--muted);">
+              Mod: 1 Titik • GU 32% • TL1 50%
+            </div>
+
+            <button id="btnResetSim" type="button" class="btn btn--secondary" style="width: 100%;">Reset Kedudukan TL</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 04: PENCAHAYAAN & TON BAYANG ==================== -->
+    <section id="cahaya-bayang" class="band band--main" aria-labelledby="heading04">
+      <div class="wrap stack-lg">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 04</span><span>Kajian Ton &amp; Arah Sumber Cahaya</span></div>
+            <h2 id="heading04">Simulator Pencahayaan &amp; Ton Bayang</h2>
+            <p style="margin-top: 8px; color: var(--muted);">Pilih objek geometri asas (Kubus, Piramid, atau Silinder) dan gerakkan sudut matahari dari 10° hingga 170°.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Pilih objek geometri">
+            <button type="button" data-light-obj="cube" class="seg__btn light-obj-btn is-active" aria-pressed="true">Kubus</button>
+            <button type="button" data-light-obj="pyramid" class="seg__btn light-obj-btn" aria-pressed="false">Piramid</button>
+            <button type="button" data-light-obj="cylinder" class="seg__btn light-obj-btn" aria-pressed="false">Silinder</button>
+          </div>
+        </div>
+
+        <div class="grid" style="align-items: start;">
+          <div class="col-span-8 panel panel--compact">
+            <div class="sim-canvas-box">
+              <canvas id="lightingCanvas" role="img" aria-label="Simulator pencahayaan dan ton bayang pada objek geometri"></canvas>
+            </div>
+
+            <div class="step-bar" style="flex-direction: column; align-items: stretch; gap: 8px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+                <label for="sliderLightAngle" style="font-size: 14px; font-weight: 600;">Sudut Arah Sumber Cahaya (Kiri → Atas → Kanan)</label>
+                <span id="valLightAngle" class="mono" style="font-size: 14px; color: var(--vermilion); font-weight: 500;">35° (Kiri Atas)</span>
+              </div>
+              <input id="sliderLightAngle" type="range" min="10" max="170" value="35" class="vermilion-slider">
+            </div>
+          </div>
+
+          <div class="col-span-4 panel stack-md">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--line);">
+              <h3>3 Zon Ton Pencahayaan</h3>
+              <label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; cursor: pointer;">
+                <input id="toggleToneLabels" type="checkbox" checked style="width: 17px; height: 17px; accent-color: var(--vermilion);">
+                <span>Label</span>
+              </label>
+            </div>
+
+            <div class="stack-sm">
+              <div class="tone-item">
+                <span class="tone-swatch" style="background: #dbeafe;"></span>
+                <div>
+                  <strong style="font-size: 16px;">1. Permukaan Cerah (Highlight)</strong>
+                  <p style="font-size: 16px; color: var(--muted); margin-top: 2px;">Menghadap terus sumber cahaya. Lorekan paling nipis atau dibiarkan cerah.</p>
+                </div>
+              </div>
+
+              <div class="tone-item">
+                <span class="tone-swatch" style="background: #60a5fa;"></span>
+                <div>
+                  <strong style="font-size: 16px;">2. Sederhana Gelap (Midtone)</strong>
+                  <p style="font-size: 16px; color: var(--muted); margin-top: 2px;">Menerima cahaya secara separa atau serong pada permukaan sisi.</p>
+                </div>
+              </div>
+
+              <div class="tone-item">
+                <span class="tone-swatch" style="background: #334155;"></span>
+                <div>
+                  <strong style="font-size: 16px;">3. Gelap &amp; Bayang Jatuh</strong>
+                  <p style="font-size: 16px; color: var(--muted); margin-top: 2px;">Membelakangi sumber cahaya. Bayang jatuh terhasil di lantai bertentangan arah cahaya.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-angles">
+              <button type="button" data-preset-angle="30" class="btn btn--secondary preset-angle-btn" style="padding: 0 8px; font-size: 13px;">Kiri (30°)</button>
+              <button type="button" data-preset-angle="90" class="btn btn--secondary preset-angle-btn" style="padding: 0 8px; font-size: 13px;">Atas (90°)</button>
+              <button type="button" data-preset-angle="150" class="btn btn--secondary preset-angle-btn" style="padding: 0 8px; font-size: 13px;">Kanan (150°)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 05: VIDEO PEMBELAJARAN (DARK BAND) ==================== -->
+    <section id="video" class="band band--dark" aria-labelledby="heading05">
+      <div class="wrap stack-lg">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+          <div>
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 05</span><span>Demonstrasi Video</span></div>
+            <h2 id="heading05">Video Pembelajaran &amp; Tunjuk Cara</h2>
+            <p style="margin-top: 8px; color: var(--muted-dark-bg);">Tonton langkah demi langkah melukis perspektif 1, 2 &amp; 3 titik serta membina lukisan perspektif asas.</p>
+          </div>
+          <button id="btnToggleManageVideo" type="button" class="btn btn--dark-ghost" aria-expanded="false" aria-controls="manageVideoPanel">+ Tambah Video Lain</button>
+        </div>
+
+        <div class="stack-md">
+          <h3 style="font-size: 19px;">Tunjuk Cara Langkah Lukisan Perspektif (1, 2 &amp; 3 Titik)</h3>
+
+          <div class="video-grid">
+            <article class="panel linked-card stack-sm" style="justify-content: space-between;">
+              <div class="stack-sm">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted-dark-bg);">
+                  <span class="mono">PERSPEKTIF 1 TITIK</span>
+                  <span class="mono">2:19</span>
+                </div>
+                <h4 style="font-size: 18px;">Langkah Melukis Perspektif 1 Titik Lenyap</h4>
+                <div class="video-frame">
+                  <iframe src="https://www.youtube.com/embed/yn7p-ABUpgY?rel=0" title="Langkah Melukis Perspektif 1 Titik Lenyap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p style="font-size: 16px; color: var(--muted-dark-bg);">
+                  Tunjuk cara langkah demi langkah membina Garis Ufuk (GU), meletakkan satu Titik Lenyap (TL) dan melakar bongkah 1 titik.
+                </p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=yn7p-ABUpgY" target="_blank" rel="noopener noreferrer" class="btn btn--dark-ghost" style="width: 100%;">Tonton di YouTube ↗</a>
+            </article>
+
+            <article class="panel linked-card stack-sm" style="justify-content: space-between;">
+              <div class="stack-sm">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted-dark-bg);">
+                  <span class="mono">PERSPEKTIF 2 TITIK</span>
+                  <span class="mono">1:35</span>
+                </div>
+                <h4 style="font-size: 18px;">Langkah Melukis Perspektif 2 Titik Lenyap</h4>
+                <div class="video-frame">
+                  <iframe src="https://www.youtube.com/embed/T7RnHI5V7ng?rel=0" title="Langkah Melukis Perspektif 2 Titik Lenyap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p style="font-size: 16px; color: var(--muted-dark-bg);">
+                  Panduan melukis bongkah dari pandangan sudut menggunakan dua Titik Lenyap (TL1 &amp; TL2) pada Garis Ufuk.
+                </p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=T7RnHI5V7ng" target="_blank" rel="noopener noreferrer" class="btn btn--dark-ghost" style="width: 100%;">Tonton di YouTube ↗</a>
+            </article>
+
+            <article class="panel linked-card stack-sm" style="justify-content: space-between;">
+              <div class="stack-sm">
+                <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--muted-dark-bg);">
+                  <span class="mono">PERSPEKTIF 3 TITIK</span>
+                  <span class="mono">2:52</span>
+                </div>
+                <h4 style="font-size: 18px;">Langkah Melukis Perspektif 3 Titik Lenyap</h4>
+                <div class="video-frame">
+                  <iframe src="https://www.youtube.com/embed/tHaqDtRU9Os?rel=0" title="Langkah Melukis Perspektif 3 Titik Lenyap" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <p style="font-size: 16px; color: var(--muted-dark-bg);">
+                  Demonstrasi melakar objek dengan tiga Titik Lenyap (TL1, TL2 &amp; TL3) bagi menghasilkan sudut pandangan dramatik.
+                </p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=tHaqDtRU9Os" target="_blank" rel="noopener noreferrer" class="btn btn--dark-ghost" style="width: 100%;">Tonton di YouTube ↗</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="stack-md">
+          <h3 style="font-size: 19px;">Membina Lukisan Perspektif Asas</h3>
+          <div class="grid">
+            <article class="col-span-7 panel linked-card stack-sm">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted-dark-bg);">
+                <span class="mono">VIDEO 1 • BAHAGIAN 1 (0:00 – 2:11)</span>
+                <a href="https://www.youtube.com/watch?v=a-gHBqxy5Y4&t=0s" target="_blank" rel="noopener noreferrer" class="link" style="color: #93c5fd; border-bottom-color: rgba(147, 197, 253, 0.5); min-height: 44px;">Tonton di YouTube ↗</a>
+              </div>
+              <h4 style="font-size: 18px;">Video 1: Asas Perspektif 2 Titik</h4>
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/a-gHBqxy5Y4?start=0&end=131&rel=0" title="Bahagian 1: Membina Lukisan Perspektif Asas" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p style="font-size: 16px; color: var(--muted-dark-bg);">
+                Langkah demi langkah membina Garis Ufuk (GU), Titik Lenyap (TL) kiri &amp; kanan, garisan binaan nipis, dan menebalkan garisan objek.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Panel Tambah Video Guru -->
+        <div id="manageVideoPanel" class="panel stack-md" hidden>
+          <div>
+            <h3>Tambah Video YouTube Tambahan (Disimpan dalam Pelayar)</h3>
+            <p style="font-size: 16px; color: var(--muted-dark-bg); margin-top: 4px;">Tampal mana-mana pautan YouTube tambahan untuk paparan kelas.</p>
+          </div>
+          <div class="grid" style="gap: 12px; align-items: end;">
+            <div class="col-span-4 stack-sm">
+              <label for="extraVideoTitle" style="font-size: 13px; color: var(--muted-dark-bg);">Tajuk video</label>
+              <input id="extraVideoTitle" type="text" class="field-input" placeholder="Cth: Contoh Latihan Perspektif">
+            </div>
+            <div class="col-span-5 stack-sm">
+              <label for="extraVideoUrl" style="font-size: 13px; color: var(--muted-dark-bg);">Pautan YouTube</label>
+              <input id="extraVideoUrl" type="url" class="field-input" placeholder="https://www.youtube.com/watch?v=...">
+            </div>
+            <div class="col-span-3">
+              <button id="btnSaveExtraVideo" type="button" class="btn btn--primary" style="width: 100%; height: 48px;">Muatkan Video</button>
+            </div>
+          </div>
+          <div id="extraVideoMsg" role="alert" aria-live="polite" style="font-size: 16px; color: #fca5a5;" hidden></div>
+          <div id="extraVideosGrid" class="video-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 06: LATIHAN LUKISAN PERSPEKTIF PRODUK MUDAH ==================== -->
+    <section id="latihan" class="band band--alt" aria-labelledby="heading06">
+      <div class="wrap stack-lg">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px;">
+          <div style="max-width: 66ch;">
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 06</span><span>Studio Lakaran Interaktif</span></div>
+            <h2 id="heading06">Latihan: Lukisan Perspektif Produk Mudah</h2>
+            <p style="margin-top: 8px; color: var(--muted);">Pilih produk mudah dan lakar lukisan perspektif 2 titik secara terus di atas kanvas. Gunakan pembaris, garisan binaan nipis, garisan objek tebal serta ton cahaya dan bayang.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Pilih produk latihan">
+            <button type="button" data-product="bongkah" class="seg__btn prod-btn is-active" aria-pressed="true">Bongkah Reka Bentuk</button>
+            <button type="button" data-product="jam" class="seg__btn prod-btn" aria-pressed="false">Jam Meja Mini</button>
+            <button type="button" data-product="rak" class="seg__btn prod-btn" aria-pressed="false">Kotak Penyimpanan</button>
+          </div>
+        </div>
+
+        <div class="grid" style="align-items: start;">
+          <div class="col-span-8 panel panel--compact">
+            <div class="draw-toolbar">
+              <div class="draw-toolbar__group" role="group" aria-label="Alatan lakaran">
+                <button type="button" data-tool="ruler" class="draw-tool-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 17L17 3l4 4L7 21H3v-4z" stroke-linejoin="round"/>
+                    <path d="M13 7l2 2M10 10l2 2M7 13l2 2" stroke-linecap="round"/>
+                  </svg>
+                  <span>Pembaris</span>
+                </button>
+                <button type="button" data-tool="guide" class="draw-tool-btn is-active" aria-pressed="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 20L20 4" stroke-dasharray="3 3" stroke-linecap="round"/>
+                    <path d="M4 20h4v-4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Binaan Nipis</span>
+                </button>
+                <button type="button" data-tool="object" class="draw-tool-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path d="M15 4l5 5L8 21H3v-5L15 4z" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Garis Objek</span>
+                </button>
+                <button type="button" data-tool="shade-mid" class="draw-tool-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" fill-opacity="0.25"/>
+                    <path d="M6 18L18 6M10 18l8-8" stroke-linecap="round"/>
+                  </svg>
+                  <span>Ton Sederhana</span>
+                </button>
+                <button type="button" data-tool="shade-dark" class="draw-tool-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor" fill-opacity="0.65"/>
+                  </svg>
+                  <span>Ton Gelap / Bayang</span>
+                </button>
+                <button type="button" data-tool="eraser" class="draw-tool-btn" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M20 20H9l-5-5 10-10 7 7-7 8" stroke-linejoin="round" stroke-linecap="round"/>
+                  </svg>
+                  <span>Pemadam</span>
+                </button>
+              </div>
+
+              <div class="draw-toolbar__group">
+                <button id="btnUndoDraw" type="button" class="btn btn--secondary" style="padding: 0 14px; font-size: 14px;" disabled>Undur</button>
+                <button id="btnClearDraw" type="button" class="btn btn--secondary" style="padding: 0 14px; font-size: 14px;">Padam</button>
+                <button id="btnSaveDraw" type="button" class="btn btn--primary" style="padding: 0 16px; font-size: 14px;">Muat Turun PNG</button>
+              </div>
+            </div>
+
+            <div class="sim-canvas-box">
+              <canvas id="practiceGuideCanvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;"></canvas>
+              <canvas id="practiceDrawCanvas" role="img" aria-label="Kanvas lakaran latihan lukisan perspektif produk mudah" style="position: relative; z-index: 2; width: 100%; height: 100%; touch-action: none; cursor: crosshair;"></canvas>
+            </div>
+            <div id="drawStatusToast" class="draw-toast mono" role="status" aria-live="polite" hidden></div>
+
+            <div class="draw-controls">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px;">
+                <label class="draw-check">
+                  <input id="togglePracticeGrid" type="checkbox" checked>
+                  <span>Papar GU, TL1 &amp; TL2</span>
+                </label>
+                <label class="draw-check">
+                  <input id="togglePracticeGhost" type="checkbox" checked>
+                  <span>Papar Garisan Rujukan Produk</span>
+                </label>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                <span style="font-size: 14px; font-weight: 600; color: var(--muted);">Arah Cahaya:</span>
+                <div class="seg" role="group" aria-label="Arah cahaya lakaran">
+                  <button type="button" data-light-dir="left" class="seg__btn light-dir-btn is-active" aria-pressed="true">Kiri Atas</button>
+                  <button type="button" data-light-dir="right" class="seg__btn light-dir-btn" aria-pressed="false">Kanan Atas</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-4 panel stack-md">
+            <div style="padding-bottom: 14px; border-bottom: 1px solid var(--line);">
+              <div class="mono" style="font-size: 13px; color: var(--action);">PANDUAN LATIHAN PELAJAR</div>
+              <h3 id="prodGuideTitle" style="margin-top: 6px;">Bongkah Reka Bentuk</h3>
+              <p id="prodGuideDesc" style="margin-top: 8px; font-size: 16px; color: var(--ink);">
+                Lakar bentuk asas bongkah kotak bertingkat dalam perspektif 2 titik. Pastikan garisan sisi kiri menumpu ke TL1, sisi kanan ke TL2, dan semua garisan menegak kekal selari.
+              </p>
+            </div>
+
+            <div class="stack-sm">
+              <div class="guide-step">
+                <div class="guide-step__title">1. Binaan Nipis</div>
+                <p class="guide-step__desc">Gunakan alat <strong>Pembaris</strong> atau <strong>Binaan Nipis</strong> untuk melakar garisan tinggi utama dan unjuran ke TL1 serta TL2 secara halus.</p>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step__title">2. Tebalkan Garisan Objek</div>
+                <p class="guide-step__desc">Pilih <strong>Garis Objek</strong> untuk menebalkan sempadan luar dan bucu penting produk supaya bentuk 3D jelas menonjol.</p>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step__title">3. Pencahayaan &amp; Bayang</div>
+                <p class="guide-step__desc">Lorek sisi separa cahaya dengan <strong>Ton Sederhana</strong> serta sisi gelap dan tapak lantai dengan <strong>Ton Gelap / Bayang</strong> bertentangan arah cahaya.</p>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step__title">4. Kemasan Bersih</div>
+                <p class="guide-step__desc">Gunakan <strong>Pemadam</strong> untuk membersihkan garisan binaan berlebihan, kemudian klik <strong>Muat Turun PNG</strong> untuk menyimpan lakaran.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BAHAGIAN 07: KUIZ & SEMAKAN PAK-21 ==================== -->
+    <section id="kuiz" class="band band--main" aria-labelledby="heading07">
+      <div class="wrap stack-lg">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <div class="section-head__title">
+            <div class="eyebrow"><span class="eyebrow__code mono">BAHAGIAN 07</span><span>Pentaksiran Bilik Darjah</span></div>
+            <h2 id="heading07">Kuiz Pentaksiran &amp; Semakan Rakan (PAK-21)</h2>
+          </div>
+          <p class="section-head__desc">
+            Jawab 6 soalan kuiz pantas dan jalankan aktiviti semakan rakan sebaya <strong>Faham &amp; Kongsi</strong> bagi menilai TP 5 &amp; TP 6.
+          </p>
+        </div>
+
+        <div class="grid" style="align-items: start;">
+          <div class="col-span-7 panel stack-md">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <h3>Kuiz Pantas (6 Soalan)</h3>
+              <span id="quizScoreBadge" class="tp-badge mono" role="status" aria-live="polite">Skor: 0 / 6</span>
+            </div>
+
+            <div class="quiz-progress">
+              <div id="quizProgressBar" class="quiz-progress__fill"></div>
+            </div>
+
+            <div id="quizContainer" class="stack-md"></div>
+
+            <div id="quizSummary" role="status" aria-live="polite" hidden style="padding: 20px; border: 1px solid var(--pine); border-radius: var(--r-md); background: rgba(27, 107, 70, 0.08);" class="stack-sm">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                <strong style="font-size: 17px;">Keputusan Kuiz</strong>
+                <span id="quizTPBadge" class="tp-badge mono" style="background: var(--pine); color: #ffffff; border-color: var(--pine);">TP 6</span>
+              </div>
+              <p id="quizSummaryText" style="font-size: 16px;"></p>
+              <div>
+                <button id="btnResetQuiz" type="button" class="btn btn--secondary">Ulang Kuiz</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-5 stack-md">
+            <div class="panel stack-md">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line);">
+                <div>
+                  <div class="mono" style="font-size: 13px; color: var(--pine);">PAK-21: FAHAM &amp; KONGSI</div>
+                  <h3 style="margin-top: 4px;">Semakan Rakan Sebaya</h3>
+                </div>
+                <span id="peerTPBadge" class="tp-badge mono" role="status" aria-live="polite">Belum Disemak</span>
+              </div>
+
+              <p style="font-size: 16px; color: var(--muted);">
+                Tukar lakaran lukisan perspektif bersama rakan sebelah dan tandakan kriteria yang berjaya dipenuhi untuk menilai Tahap Penguasaan (TP 5 &amp; TP 6):
+              </p>
+
+              <div class="stack-sm">
+                <label class="peer-item">
+                  <input type="checkbox" class="peer-check">
+                  <span><strong>Ketepatan Titik Lenyap (TL):</strong> Semua garisan binaan menuju tepat ke TL di atas GU (dan TL3 bagi 3 titik).</span>
+                </label>
+                <label class="peer-item">
+                  <input type="checkbox" class="peer-check">
+                  <span><strong>Konsistensi Arah Cahaya:</strong> Permukaan cerah, sederhana gelap &amp; gelap sepadan dengan arah sumber cahaya.</span>
+                </label>
+                <label class="peer-item">
+                  <input type="checkbox" class="peer-check">
+                  <span><strong>Ton &amp; Bayang Jatuh (TP 5):</strong> Bayang jatuh dilorek dengan betul pada arah bertentangan sumber cahaya.</span>
+                </label>
+                <label class="peer-item">
+                  <input type="checkbox" class="peer-check">
+                  <span><strong>Kekemasan Garisan Objek (TP 6):</strong> Garisan objek tebal, bersih, dan garisan binaan berlebihan dipadam kemas.</span>
+                </label>
+              </div>
+
+              <div id="peerFeedbackBox" aria-live="polite" style="padding: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--g-main); font-size: 16px; color: var(--ink);">
+                Tandakan kotak semakan di atas untuk mengira anggaran Tahap Penguasaan (TP 5 / TP 6) secara automatik.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="closing">
+    <div class="wrap footer__inner">
+      <div>
+        <strong style="font-size: 15px;">eModul 2.4 Lukisan Perspektif — Reka Cipta Tingkatan 4</strong>
+        <p style="font-size: 14px; color: var(--muted); margin-top: 4px;">Modul Pembelajaran Interaktif Topik 2.4</p>
+      </div>
+      <nav class="footer__links" aria-label="Pautan Footer">
+        <a href="#pengenalan">Konsep Asas</a>
+        <a href="#jenis-perspektif">1, 2 &amp; 3 Titik</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#cahaya-bayang">Cahaya &amp; Bayang</a>
+        <a href="#video">Video</a>
+        <a href="#latihan">Latihan</a>
+        <a href="#kuiz">Kuiz &amp; PAK-21</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ---------------------------------------------------------
+         1. NAVIGASI MUDAH ALIH
+         --------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mainEl = document.querySelector('main');
+      const footerEl = document.querySelector('footer.closing');
+
+      function setMobileMenu(open) {
+        mobileMenu.hidden = !open;
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenuBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        document.body.style.overflow = open ? 'hidden' : '';
+        if (mainEl) mainEl.inert = open;
+        if (footerEl) footerEl.inert = open;
+        if (open) {
+          const firstLink = mobileMenu.querySelector('.mobile-sheet__link');
+          if (firstLink) firstLink.focus();
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setMobileMenu(mobileMenu.hidden);
+      });
+
+      document.querySelectorAll('.mobile-sheet__link, .mobile-sheet-cta').forEach(link => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      window.addEventListener('keydown', e => {
+        if (mobileMenu.hidden) return;
+        if (e.key === 'Escape') {
+          setMobileMenu(false);
+          mobileMenuBtn.focus();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = [
+            mobileMenuBtn,
+            ...Array.from(mobileMenu.querySelectorAll('a[href], button:not([disabled])'))
+          ];
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          } else if (!focusables.includes(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      /* ---------------------------------------------------------
+         HELPERI KANVAS & GEOMETRI
+         --------------------------------------------------------- */
+      function resizeCanvas(canvas, ctx) {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth || parent.getBoundingClientRect().width;
+        const h = parent.clientHeight || parent.getBoundingClientRect().height;
+        const dpr = window.devicePixelRatio || 1;
+        const tw = Math.max(1, Math.floor(w * dpr));
+        const th = Math.max(1, Math.floor(h * dpr));
+        if (canvas.width !== tw || canvas.height !== th) {
+          canvas.width = tw;
+          canvas.height = th;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w, h };
+      }
+
+      function lerpPt(a, b, t) {
+        return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+      }
+
+      function intersect(p1, p2, p3, p4) {
+        const d = (p1.x - p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x - p4.x);
+        if (Math.abs(d) < 1e-6) return { x: p2.x, y: p2.y };
+        return {
+          x: ((p1.x * p2.y - p1.y * p2.x) * (p3.x - p4.x) - (p1.x - p2.x) * (p3.x * p4.y - p3.y * p4.x)) / d,
+          y: ((p1.x * p2.y - p1.y * p2.x) * (p3.y - p4.y) - (p1.y - p2.y) * (p3.x * p4.y - p3.y * p4.x)) / d
+        };
+      }
+
+      /* ---------------------------------------------------------
+         HERO ARCHITECTURAL 2-POINT PLATE
+         --------------------------------------------------------- */
+      const heroCanvas = document.getElementById('heroDraftCanvas');
+      const heroCtx = heroCanvas.getContext('2d');
+      const heroShift = { x: 0, y: 0 };
+
+      function drawHeroPlate() {
+        const { w, h } = resizeCanvas(heroCanvas, heroCtx);
+        heroCtx.clearRect(0, 0, w, h);
+
+        heroCtx.fillStyle = '#ffffff';
+        heroCtx.fillRect(0, 0, w, h);
+
+        // Grid lukisan kejuruteraan halus
+        heroCtx.strokeStyle = 'rgba(29, 78, 216, 0.065)';
+        heroCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 28) { heroCtx.beginPath(); heroCtx.moveTo(x, 0); heroCtx.lineTo(x, h); heroCtx.stroke(); }
+        for (let y = 0; y < h; y += 28) { heroCtx.beginPath(); heroCtx.moveTo(0, y); heroCtx.lineTo(w, y); heroCtx.stroke(); }
+
+        const guY = h * (0.31 + heroShift.y * 0.03);
+        const gbY = h * 0.84;
+        const tl1 = { x: w * (0.08 + heroShift.x * 0.02), y: guY };
+        const tl2 = { x: w * (0.92 + heroShift.x * 0.02), y: guY };
+
+        // Garis Ufuk & Garis Bumi
+        heroCtx.save();
+        heroCtx.strokeStyle = '#1d4ed8';
+        heroCtx.lineWidth = 1.3;
+        heroCtx.setLineDash([6, 4]);
+        heroCtx.beginPath(); heroCtx.moveTo(0, guY); heroCtx.lineTo(w, guY); heroCtx.stroke();
+
+        heroCtx.strokeStyle = '#1b6b46';
+        heroCtx.setLineDash([]);
+        heroCtx.beginPath(); heroCtx.moveTo(0, gbY); heroCtx.lineTo(w, gbY); heroCtx.stroke();
+        heroCtx.restore();
+
+        // Garisan Binaan Bongkah Utama
+        const cx = w * 0.5;
+        const cTop = { x: cx, y: h * 0.41 };
+        const cBot = { x: cx, y: gbY };
+        const lTop = lerpPt(cTop, tl1, 0.30);
+        const lBot = lerpPt(cBot, tl1, 0.30);
+        const rTop = lerpPt(cTop, tl2, 0.32);
+        const rBot = lerpPt(cBot, tl2, 0.32);
+        const backTop = intersect(lTop, tl2, rTop, tl1);
+
+        heroCtx.save();
+        heroCtx.strokeStyle = 'rgba(29, 78, 216, 0.35)';
+        heroCtx.lineWidth = 1;
+        heroCtx.setLineDash([4, 4]);
+        [[cTop, tl1], [cBot, tl1], [cTop, tl2], [cBot, tl2], [lTop, tl2], [rTop, tl1]].forEach(([a, b]) => {
+          heroCtx.beginPath(); heroCtx.moveTo(a.x, a.y); heroCtx.lineTo(b.x, b.y); heroCtx.stroke();
+        });
+        heroCtx.restore();
+
+        // Bongkah bertingkat
+        const drawFace = (pts, fill, lw = 2) => {
+          heroCtx.beginPath();
+          pts.forEach((p, i) => i === 0 ? heroCtx.moveTo(p.x, p.y) : heroCtx.lineTo(p.x, p.y));
+          heroCtx.closePath();
+          heroCtx.fillStyle = fill;
+          heroCtx.fill();
+          heroCtx.strokeStyle = '#181815';
+          heroCtx.lineWidth = lw;
+          heroCtx.lineJoin = 'round';
+          heroCtx.stroke();
+        };
+
+        // Bayang jatuh halus ke kanan
+        heroCtx.fillStyle = 'rgba(24, 24, 21, 0.14)';
+        heroCtx.beginPath();
+        heroCtx.moveTo(cBot.x, cBot.y);
+        heroCtx.lineTo(rBot.x, rBot.y);
+        heroCtx.lineTo(rBot.x + w * 0.14, rBot.y + 12);
+        heroCtx.lineTo(cBot.x + w * 0.10, cBot.y + 16);
+        heroCtx.closePath();
+        heroCtx.fill();
+
+        drawFace([cTop, lTop, backTop, rTop], '#dbeafe');
+        drawFace([cTop, lTop, lBot, cBot], '#f8fafc');
+        drawFace([cTop, rTop, rBot, cBot], '#cbd5e1');
+
+        // Titik Lenyap + Label
+        [
+          { pt: tl1, label: 'TL1' },
+          { pt: tl2, label: 'TL2' }
+        ].forEach(({ pt, label }) => {
+          heroCtx.beginPath();
+          heroCtx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+          heroCtx.fillStyle = '#a8460b';
+          heroCtx.fill();
+          heroCtx.strokeStyle = '#ffffff';
+          heroCtx.lineWidth = 1.8;
+          heroCtx.stroke();
+
+          heroCtx.font = '500 13px "DM Mono", monospace';
+          heroCtx.fillStyle = '#a8460b';
+          heroCtx.textAlign = 'center';
+          heroCtx.fillText(label, pt.x, pt.y - 10);
+        });
+
+        heroCtx.textAlign = 'center';
+        heroCtx.font = '500 13px "DM Mono", monospace';
+        heroCtx.fillStyle = '#1d4ed8';
+        heroCtx.fillText(w < 360 ? 'GU (Aras Mata)' : 'GU (Aras Mata)', w * 0.5, guY - 10);
+        heroCtx.textAlign = 'left';
+        heroCtx.fillStyle = '#1b6b46';
+        heroCtx.fillText('GB (Garis Bumi)', 14, Math.min(h - 10, gbY + 18));
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroCanvas.addEventListener('pointermove', e => {
+          const r = heroCanvas.getBoundingClientRect();
+          heroShift.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+          heroShift.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+          drawHeroPlate();
+        });
+        heroCanvas.addEventListener('pointerleave', () => {
+          heroShift.x = 0; heroShift.y = 0; drawHeroPlate();
+        });
+      }
+
+      /* ---------------------------------------------------------
+         2. BAHAGIAN 1: SET INDUKSI (SLIDER 2D vs 3D & SOALAN)
+         --------------------------------------------------------- */
+      const compareStage = document.getElementById('compareStage');
+      const compareSlider = document.getElementById('compareSlider');
+      const compareOverlay = document.getElementById('compareOverlay');
+      const compareDivider = document.getElementById('compareDivider');
+      const btnCompare2D = document.getElementById('btnCompare2D');
+      const btnCompareSplit = document.getElementById('btnCompareSplit');
+      const btnCompare3D = document.getElementById('btnCompare3D');
+
+      function setCompareActive(btn) {
+        [btnCompare2D, btnCompareSplit, btnCompare3D].forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+      }
+      function updateCompare(val) {
+        const p = Math.max(0, Math.min(100, val));
+        compareSlider.value = p;
+        compareOverlay.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+        compareDivider.style.left = `${p}%`;
+        compareDivider.style.opacity = (p === 0 || p === 100) ? '0' : '1';
+        setCompareActive(p >= 99 ? btnCompare2D : (p <= 1 ? btnCompare3D : btnCompareSplit));
+      }
+
+      compareSlider.addEventListener('input', e => updateCompare(Number(e.target.value)));
+      btnCompare2D.addEventListener('click', () => updateCompare(100));
+      btnCompareSplit.addEventListener('click', () => updateCompare(50));
+      btnCompare3D.addEventListener('click', () => updateCompare(0));
+
+      let draggingCompare = false;
+      function moveComparePointer(clientX) {
+        const r = compareStage.getBoundingClientRect();
+        if (!r.width) return;
+        const pct = ((clientX - r.left) / r.width) * 100;
+        updateCompare(pct);
+      }
+      function stopCompareDrag(e) {
+        if (!draggingCompare) return;
+        draggingCompare = false;
+        if (e && e.pointerId !== undefined) {
+          try { compareStage.releasePointerCapture(e.pointerId); } catch {}
+        }
+      }
+      compareStage.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        draggingCompare = true;
+        try { compareStage.setPointerCapture(e.pointerId); } catch {}
+        moveComparePointer(e.clientX);
+      });
+      compareStage.addEventListener('pointermove', e => {
+        if (draggingCompare) moveComparePointer(e.clientX);
+      });
+      compareStage.addEventListener('pointerup', stopCompareDrag);
+      compareStage.addEventListener('pointercancel', stopCompareDrag);
+
+      document.querySelectorAll('.rangsangan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ans = btn.querySelector('.rangsangan-btn__a');
+          const icon = btn.querySelector('.rangsangan-btn__q span:last-child');
+          const willOpen = ans.hidden;
+          ans.hidden = !willOpen;
+          btn.setAttribute('aria-expanded', String(willOpen));
+          icon.textContent = willOpen ? '−' : '+';
+        });
+      });
+
+      /* ---------------------------------------------------------
+         3. BAHAGIAN 2: PENERANGAN & RAJAH SVG TEPAT (1, 2 & 3 TITIK)
+         --------------------------------------------------------- */
+      const pData = {
+        1: {
+          title: 'Perspektif Satu Titik (1 TL)',
+          what: 'Lukisan perspektif yang menggunakan hanya satu Titik Lenyap (TL1) di atas Garis Ufuk. Permukaan hadapan objek menghadap terus dan selari dengan pemerhati.',
+          tl: '1 Titik Lenyap (TL1) terletak di atas Garis Ufuk (GU).',
+          angle: 'Pandangan terus dari hadapan / searas mata.',
+          lines: 'Garisan mendatar dan menegak kekal selari; hanya garisan sisi kedalaman menumpu ke TL1.',
+          examples: 'Jalan raya lurus, koridor bangunan, dan landasan kereta api.',
+          svg: `<svg viewBox="0 0 400 240" style="width: 100%; height: auto; aspect-ratio: 400 / 240; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 1 Titik">
+            <line x1="16" y1="62" x2="384" y2="62" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="16" y1="205" x2="384" y2="205" stroke="#1b6b46" stroke-width="1.5"/>
+            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+              <line x1="200" y1="62" x2="120" y2="122"/>
+              <line x1="200" y1="62" x2="260" y2="122"/>
+              <line x1="200" y1="62" x2="120" y2="205"/>
+              <line x1="200" y1="62" x2="260" y2="205"/>
+            </g>
+            <polygon points="120,122 260,122 239,101 148,101" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="120" y="122" width="140" height="83" fill="#f8fafc" stroke="#181815" stroke-width="2.2"/>
+            <circle cx="200" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="200" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
+            <text x="16" y="52" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">GU (Garis Ufuk)</text>
+            <text x="16" y="224" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1b6b46">GB (Garis Bumi)</text>
+          </svg>`
+        },
+        2: {
+          title: 'Perspektif Dua Titik (2 TL)',
+          what: 'Lukisan perspektif yang menggunakan dua Titik Lenyap (TL1 di kiri dan TL2 di kanan) pada Garis Ufuk. Sangat meluas digunakan untuk melakar produk dan seni bina.',
+          tl: '2 Titik Lenyap (TL1 & TL2) terletak di kiri dan kanan Garis Ufuk (GU).',
+          angle: 'Pandangan dari sudut bucu / menyerong sehingga dua sisi objek kelihatan serentak.',
+          lines: 'Garisan menegak kekal tegak dan selari; garisan sisi kiri menumpu ke TL1 manakala sisi kanan menumpu ke TL2.',
+          examples: 'Bucu bangunan di simpang jalan, perabot, dan produk berbentuk kotak.',
+          svg: `<svg viewBox="0 0 400 240" style="width: 100%; height: auto; aspect-ratio: 400 / 240; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 2 Titik">
+            <line x1="16" y1="62" x2="384" y2="62" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="16" y1="205" x2="384" y2="205" stroke="#1b6b46" stroke-width="1.5"/>
+            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+              <line x1="28" y1="62" x2="200" y2="112"/><line x1="28" y1="62" x2="200" y2="205"/>
+              <line x1="372" y1="62" x2="200" y2="112"/><line x1="372" y1="62" x2="200" y2="205"/>
+              <line x1="28" y1="62" x2="255" y2="96"/><line x1="372" y1="62" x2="145" y2="96"/>
+            </g>
+            <polygon points="200,112 145,96 200,87.8 255,96" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="200,112 145,96 145,159.3 200,205" fill="#f8fafc" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,112 255,96 255,159.3 200,205" fill="#cbd5e1" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="28" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="372" cy="62" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="28" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
+            <text x="372" y="46" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
+            <text x="200" y="51" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">GU</text>
+            <text x="16" y="224" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1b6b46">GB</text>
+          </svg>`
+        },
+        3: {
+          title: 'Perspektif Tiga Titik (3 TL)',
+          what: 'Lukisan perspektif yang menambah Titik Lenyap ketiga (TL3) di bawah atau di atas Garis Ufuk untuk menghasilkan kesan ketinggian dan kedalaman yang dramatik.',
+          tl: '3 Titik Lenyap (TL1 & TL2 pada GU + TL3 di bawah atau di atas GU).',
+          angle: 'Pandangan mata burung (dari atas ke bawah) atau pandangan mata cacing (mendongak dari bawah ke atas).',
+          lines: 'Tiada garisan menegak yang selari — kesemua garisan sisi menegak condong dan menumpu tepat ke TL3.',
+          examples: 'Bangunan pencakar langit, menara berkembar, dan pemandangan bandar dari udara.',
+          svg: `<svg viewBox="0 0 400 260" style="width: 100%; height: auto; aspect-ratio: 400 / 260; background: #ffffff; border: 1px solid rgba(24,24,21,0.18); border-radius: 6px;" role="img" aria-label="Rajah Perspektif 3 Titik">
+            <line x1="12" y1="48" x2="388" y2="48" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6 4"/>
+            <line x1="80" y1="242" x2="320" y2="242" stroke="#9b988e" stroke-width="1" stroke-dasharray="4 4"/>
+            <g stroke="#1d4ed8" stroke-width="1" stroke-dasharray="4 3" opacity="0.5">
+              <line x1="24" y1="48" x2="200" y2="96"/>
+              <line x1="24" y1="48" x2="259.84" y2="79.68"/>
+              <line x1="24" y1="48" x2="200" y2="178"/>
+              <line x1="376" y1="48" x2="200" y2="96"/>
+              <line x1="376" y1="48" x2="140.16" y2="79.68"/>
+              <line x1="376" y1="48" x2="200" y2="178"/>
+              <line x1="200" y1="242" x2="200" y2="96"/>
+              <line x1="200" y1="242" x2="140.16" y2="79.68"/>
+              <line x1="200" y1="242" x2="259.84" y2="79.68"/>
+            </g>
+            <polygon points="200,96 140.16,79.68 200,71.64 259.84,79.68" fill="#dbeafe" stroke="#181815" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="200,96 140.16,79.68 167.58,154.05 200,178" fill="#f8fafc" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <polygon points="200,96 259.84,79.68 232.42,154.05 200,178" fill="#cbd5e1" stroke="#181815" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="24" cy="48" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="376" cy="48" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="200" cy="242" r="5" fill="#a8460b" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="24" y="32" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL1</text>
+            <text x="376" y="32" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL2</text>
+            <text x="224" y="246" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#a8460b">TL3</text>
+            <text x="200" y="35" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" font-weight="500" fill="#1d4ed8">Garis Ufuk (GU)</text>
+          </svg>`
+        }
+      };
+
+      const ptabContent = document.getElementById('ptabContent');
+      const ptabBtns = Array.from(document.querySelectorAll('.ptab-btn'));
+
+      function renderPTab(k) {
+        const d = pData[k];
+        ptabContent.innerHTML = `
+          <div class="grid" style="align-items: center;">
+            <div class="col-span-5">${d.svg}</div>
+            <div class="col-span-7 stack-sm">
+              <h3>${d.title}</h3>
+              <p style="color: var(--ink);">${d.what}</p>
+              <div class="spec-grid">
+                <div class="spec-cell">
+                  <div class="spec-cell__label mono" style="color: var(--vermilion);">BILANGAN TITIK LENYAP</div>
+                  <div class="spec-cell__val">${d.tl}</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell__label mono" style="color: var(--action);">SUDUT PANDANGAN</div>
+                  <div class="spec-cell__val">${d.angle}</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell__label mono">CIRI GARISAN</div>
+                  <div class="spec-cell__val">${d.lines}</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-cell__label mono" style="color: var(--pine);">CONTOH HARIAN</div>
+                  <div class="spec-cell__val">${d.examples}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function activatePTab(btn, focusTab = false) {
+        ptabBtns.forEach(b => {
+          const selected = b === btn;
+          b.setAttribute('aria-selected', String(selected));
+          b.setAttribute('tabindex', selected ? '0' : '-1');
+        });
+        ptabContent.setAttribute('aria-labelledby', btn.id);
+        renderPTab(btn.dataset.ptab);
+        if (focusTab) btn.focus();
+      }
+
+      ptabBtns.forEach((btn, index) => {
+        btn.addEventListener('click', () => activatePTab(btn));
+        btn.addEventListener('keydown', e => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (index + 1) % ptabBtns.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + ptabBtns.length) % ptabBtns.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = ptabBtns.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activatePTab(ptabBtns[nextIdx], true);
+          }
+        });
+      });
+      renderPTab('1');
+
+      /* ---------------------------------------------------------
+         4. BAHAGIAN 3: SIMULATOR PERSPEKTIF INTERAKTIF
+         --------------------------------------------------------- */
+      const pCanvas = document.getElementById('perspectiveCanvas');
+      const pCtx = pCanvas.getContext('2d');
+      const simCoordReadout = document.getElementById('simCoordReadout');
+      const simState = {
+        mode: 1,
+        step: 4,
+        guRatio: 0.32,
+        tlRatio: 0.5,
+        tl3RatioX: 0.5,
+        tl3RatioY: 0.92,
+        showLabels: true,
+        dragging: null
+      };
+
+      const stepInfo = {
+        1: { title: 'Garis Ufuk (GU) & Titik Lenyap (TL)', desc: 'Lukis Garis Ufuk (paras mata) dan tandakan kedudukan Titik Lenyap (TL1, TL2, dan TL3 bagi 3 titik).' },
+        2: { title: 'Garisan Binaan Nipis', desc: 'Unjurkan garisan binaan nipis dari setiap bucu objek menuju tepat ke Titik Lenyap.' },
+        3: { title: 'Garisan Objek Tebal', desc: 'Tebalkan garisan objek utama berdasarkan persilangan garisan binaan yang tepat.' },
+        4: { title: 'Kemasan & Bayang', desc: 'Tambahkan ton permukaan lembut pada bongkah agar kedalaman ruang 3D kelihatan jelas dan kemas.' }
+      };
+
+      function getMode3Bounds() {
+        const spineTopRatio = Math.max(simState.guRatio + 0.06, 0.32);
+        const minTl3Y = Math.max(0.75, Math.min(0.90, spineTopRatio + 0.22));
+        return { spineTopRatio, minTl3Y };
+      }
+
+      function getHandles(w, h) {
+        const guY = h * simState.guRatio;
+        if (simState.mode === 1) {
+          return [{ id: 'tl1', label: 'TL1', x: w * simState.tlRatio, y: guY }];
+        }
+        const m = w * (0.06 + (1 - simState.tlRatio) * 0.20);
+        if (simState.mode === 2) {
+          return [
+            { id: 'tl1', label: 'TL1', x: m, y: guY },
+            { id: 'tl2', label: 'TL2', x: w - m, y: guY }
+          ];
+        }
+        const { minTl3Y } = getMode3Bounds();
+        const clampedTl3Y = Math.max(minTl3Y, Math.min(0.94, simState.tl3RatioY));
+        return [
+          { id: 'tl1', label: 'TL1', x: m, y: guY },
+          { id: 'tl2', label: 'TL2', x: w - m, y: guY },
+          { id: 'tl3', label: 'TL3', x: w * simState.tl3RatioX, y: h * clampedTl3Y }
+        ];
+      }
+
+      function updateCoordReadout() {
+        const guPct = Math.round(simState.guRatio * 100);
+        const tlPct = Math.round(simState.tlRatio * 100);
+        if (simState.mode === 1) {
+          simCoordReadout.textContent = `Mod: 1 Titik • GU ${guPct}% • TL1 ${tlPct}%`;
+        } else if (simState.mode === 2) {
+          simCoordReadout.textContent = `Mod: 2 Titik • GU ${guPct}% • Jarak TL ${tlPct}%`;
+        } else {
+          const { minTl3Y } = getMode3Bounds();
+          const tl3Y = Math.max(minTl3Y, Math.min(0.94, simState.tl3RatioY));
+          simCoordReadout.textContent = `Mod: 3 Titik • GU ${guPct}% • Jarak TL ${tlPct}% • TL3 (${Math.round(simState.tl3RatioX * 100)}%, ${Math.round(tl3Y * 100)}%)`;
+        }
+      }
+
+      function drawPerspectiveSim() {
+        const { w, h } = resizeCanvas(pCanvas, pCtx);
+        pCtx.clearRect(0, 0, w, h);
+
+        pCtx.fillStyle = '#ffffff';
+        pCtx.fillRect(0, 0, w, h);
+        pCtx.strokeStyle = 'rgba(29, 78, 216, 0.06)';
+        pCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 28) { pCtx.beginPath(); pCtx.moveTo(x, 0); pCtx.lineTo(x, h); pCtx.stroke(); }
+        for (let y = 0; y < h; y += 28) { pCtx.beginPath(); pCtx.moveTo(0, y); pCtx.lineTo(w, y); pCtx.stroke(); }
+
+        const guY = h * simState.guRatio;
+        const gbY = h * 0.84;
+        const handles = getHandles(w, h);
+
+        pCtx.save();
+        pCtx.strokeStyle = '#1d4ed8';
+        pCtx.lineWidth = 1.4;
+        pCtx.setLineDash([7, 5]);
+        pCtx.beginPath(); pCtx.moveTo(0, guY); pCtx.lineTo(w, guY); pCtx.stroke();
+
+        if (simState.mode !== 3) {
+          pCtx.strokeStyle = '#1b6b46';
+          pCtx.setLineDash([]);
+          pCtx.beginPath(); pCtx.moveTo(0, gbY); pCtx.lineTo(w, gbY); pCtx.stroke();
+        }
+        pCtx.restore();
+
+        const drawGuide = (a, b) => {
+          pCtx.save();
+          pCtx.strokeStyle = 'rgba(29, 78, 216, 0.42)';
+          pCtx.lineWidth = 1;
+          pCtx.setLineDash([4, 4]);
+          pCtx.beginPath(); pCtx.moveTo(a.x, a.y); pCtx.lineTo(b.x, b.y); pCtx.stroke();
+          pCtx.restore();
+        };
+
+        const drawPoly = (pts, fill, stroke = '#181815', lw = 2.4) => {
+          pCtx.beginPath();
+          pts.forEach((p, i) => i === 0 ? pCtx.moveTo(p.x, p.y) : pCtx.lineTo(p.x, p.y));
+          pCtx.closePath();
+          if (fill) { pCtx.fillStyle = fill; pCtx.fill(); }
+          pCtx.strokeStyle = stroke;
+          pCtx.lineWidth = lw;
+          pCtx.lineJoin = 'round';
+          pCtx.stroke();
+        };
+
+        if (simState.step >= 2) {
+          if (simState.mode === 1) {
+            const tl = handles[0];
+            const bw = Math.min(w * 0.24, 150), bh = Math.min(h * 0.28, 110);
+            const fx = w * 0.5 - bw * 0.5, fy = gbY - bh;
+            const fTL = { x: fx, y: fy }, fTR = { x: fx + bw, y: fy }, fBL = { x: fx, y: gbY }, fBR = { x: fx + bw, y: gbY };
+            const d = 0.36;
+            const bTL = lerpPt(fTL, tl, d), bTR = lerpPt(fTR, tl, d), bBL = lerpPt(fBL, tl, d), bBR = lerpPt(fBR, tl, d);
+
+            [fTL, fTR, fBL, fBR].forEach(p => drawGuide(p, tl));
+
+            if (simState.step >= 3) {
+              const shaded = simState.step === 4;
+              if (tl.y < fTL.y) drawPoly([fTL, fTR, bTR, bTL], shaded ? 'rgba(219, 234, 254, 0.88)' : null);
+              if (tl.x < fTL.x) drawPoly([fTL, bTL, bBL, fBL], shaded ? 'rgba(203, 213, 225, 0.78)' : null);
+              if (tl.x > fTR.x) drawPoly([fTR, bTR, bBR, fBR], shaded ? 'rgba(203, 213, 225, 0.78)' : null);
+              drawPoly([fTL, fTR, fBR, fBL], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
+            } else {
+              drawPoly([fTL, fTR, fBR, fBL], null, 'rgba(29, 78, 216, 0.72)', 1.5);
+            }
+          } else if (simState.mode === 2) {
+            const tl1 = handles[0], tl2 = handles[1];
+            const cx = w * 0.5, topY = gbY - Math.min(h * 0.34, 125), botY = gbY;
+            const cTop = { x: cx, y: topY }, cBot = { x: cx, y: botY };
+            const lTop = lerpPt(cTop, tl1, 0.28), lBot = lerpPt(cBot, tl1, 0.28);
+            const rTop = lerpPt(cTop, tl2, 0.28), rBot = lerpPt(cBot, tl2, 0.28);
+            const backTop = intersect(lTop, tl2, rTop, tl1);
+
+            drawGuide(cTop, tl1); drawGuide(cBot, tl1);
+            drawGuide(cTop, tl2); drawGuide(cBot, tl2);
+            drawGuide(lTop, tl2); drawGuide(rTop, tl1);
+
+            if (simState.step >= 3) {
+              const shaded = simState.step === 4;
+              if (guY < topY) drawPoly([cTop, lTop, backTop, rTop], shaded ? 'rgba(219, 234, 254, 0.9)' : null);
+              drawPoly([cTop, lTop, lBot, cBot], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
+              drawPoly([cTop, rTop, rBot, cBot], shaded ? 'rgba(203, 213, 225, 0.84)' : null);
+            } else {
+              pCtx.strokeStyle = 'rgba(29, 78, 216, 0.72)'; pCtx.lineWidth = 1.6;
+              pCtx.beginPath(); pCtx.moveTo(cTop.x, cTop.y); pCtx.lineTo(cBot.x, cBot.y); pCtx.stroke();
+            }
+          } else {
+            const tl1 = handles[0], tl2 = handles[1], tl3 = handles[2];
+            const { spineTopRatio } = getMode3Bounds();
+            const spineTopRef = { x: w * 0.5, y: h * spineTopRatio };
+            const frontTop = lerpPt(spineTopRef, tl3, 0.04);
+            const frontBottom = lerpPt(frontTop, tl3, 0.44);
+
+            const leftTop = lerpPt(frontTop, tl1, 0.28);
+            const rightTop = lerpPt(frontTop, tl2, 0.28);
+
+            const backTop = intersect(leftTop, tl2, rightTop, tl1);
+            const leftBottom = intersect(leftTop, tl3, frontBottom, tl1);
+            const rightBottom = intersect(rightTop, tl3, frontBottom, tl2);
+
+            drawGuide(frontTop, tl1); drawGuide(frontBottom, tl1); drawGuide(rightTop, tl1);
+            drawGuide(frontTop, tl2); drawGuide(frontBottom, tl2); drawGuide(leftTop, tl2);
+            drawGuide(frontTop, tl3); drawGuide(leftTop, tl3); drawGuide(rightTop, tl3);
+
+            if (simState.step >= 3) {
+              const shaded = simState.step === 4;
+              drawPoly([frontTop, leftTop, backTop, rightTop], shaded ? 'rgba(219, 234, 254, 0.9)' : null);
+              drawPoly([frontTop, leftTop, leftBottom, frontBottom], shaded ? 'rgba(248, 250, 252, 0.94)' : null);
+              drawPoly([frontTop, rightTop, rightBottom, frontBottom], shaded ? 'rgba(203, 213, 225, 0.84)' : null);
+            } else {
+              pCtx.strokeStyle = 'rgba(29, 78, 216, 0.72)'; pCtx.lineWidth = 1.6;
+              pCtx.beginPath(); pCtx.moveTo(frontTop.x, frontTop.y); pCtx.lineTo(frontBottom.x, frontBottom.y); pCtx.stroke();
+            }
+          }
+        }
+
+        if (simState.showLabels) {
+          pCtx.font = '500 13px "DM Mono", monospace';
+          const guLabel = w < 360 ? 'GU' : 'Garis Ufuk (GU)';
+          const guLabelY = Math.max(16, guY - 10);
+          pCtx.fillStyle = '#1d4ed8';
+          if (simState.mode === 1) {
+            const tl1 = handles[0];
+            if (tl1.x < w * 0.55) {
+              pCtx.textAlign = 'right';
+              pCtx.fillText(guLabel, w - 12, guLabelY);
+            } else {
+              pCtx.textAlign = 'left';
+              pCtx.fillText(guLabel, 12, guLabelY);
+            }
+          } else {
+            pCtx.textAlign = 'center';
+            const guLabelW = pCtx.measureText(guLabel).width + 10;
+            pCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            pCtx.fillRect(w * 0.5 - guLabelW * 0.5, guLabelY - 13, guLabelW, 17);
+            pCtx.fillStyle = '#1d4ed8';
+            pCtx.fillText(guLabel, w * 0.5, guLabelY);
+          }
+          pCtx.textAlign = 'left';
+          if (simState.mode !== 3) {
+            pCtx.fillStyle = '#1b6b46';
+            pCtx.fillText('Garis Bumi (GB)', 12, Math.min(h - 10, gbY + 16));
+          }
+        }
+
+        handles.forEach(pt => {
+          pCtx.beginPath(); pCtx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+          pCtx.fillStyle = '#a8460b'; pCtx.fill();
+          pCtx.strokeStyle = '#ffffff'; pCtx.lineWidth = 2; pCtx.stroke();
+          if (simState.showLabels) {
+            pCtx.font = '500 13px "DM Mono", monospace';
+            pCtx.fillStyle = '#a8460b';
+            if (pt.id === 'tl3') {
+              const placeLeft = pt.x > w - 52;
+              pCtx.textAlign = placeLeft ? 'right' : 'left';
+              pCtx.fillText(pt.label, placeLeft ? pt.x - 13 : pt.x + 13, pt.y + 4);
+            } else {
+              pCtx.textAlign = 'center';
+              pCtx.fillText(pt.label, pt.x, Math.max(14, pt.y - 11));
+            }
+            pCtx.textAlign = 'left';
+          }
+        });
+
+        updateCoordReadout();
+      }
+
+      const sliderGU = document.getElementById('sliderGU');
+      const valGU = document.getElementById('valGU');
+      const sliderTL = document.getElementById('sliderTL');
+      const valTL = document.getElementById('valTL');
+      const btnPrevStep = document.getElementById('btnPrevStep');
+      const btnNextStep = document.getElementById('btnNextStep');
+
+      function syncGUSlider() {
+        const maxPct = simState.mode === 3 ? 45 : 70;
+        sliderGU.max = String(maxPct);
+        simState.guRatio = Math.max(0.14, Math.min(maxPct / 100, simState.guRatio));
+        const pct = Math.round(simState.guRatio * 100);
+        sliderGU.value = String(pct);
+        valGU.textContent = `${pct}%`;
+      }
+
+      function updateStepUI() {
+        document.getElementById('stepBadge').textContent = `Langkah ${simState.step} / 4`;
+        document.getElementById('stepTitle').textContent = stepInfo[simState.step].title;
+        document.getElementById('stepDesc').textContent = stepInfo[simState.step].desc;
+        document.querySelectorAll('.step-pill').forEach(b => {
+          const active = Number(b.dataset.step) === simState.step;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        btnPrevStep.disabled = simState.step <= 1;
+        btnNextStep.disabled = simState.step >= 4;
+        drawPerspectiveSim();
+      }
+
+      document.querySelectorAll('.sim-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simState.mode = Number(btn.dataset.simMode);
+          document.querySelectorAll('.sim-mode-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          if (simState.mode === 3 && simState.guRatio > 0.28) {
+            simState.guRatio = 0.22;
+          }
+          syncGUSlider();
+          drawPerspectiveSim();
+        });
+      });
+
+      sliderGU.addEventListener('input', e => {
+        simState.guRatio = Number(e.target.value) / 100;
+        syncGUSlider();
+        drawPerspectiveSim();
+      });
+      sliderTL.addEventListener('input', e => {
+        simState.tlRatio = Number(e.target.value) / 100;
+        valTL.textContent = `${e.target.value}%`;
+        drawPerspectiveSim();
+      });
+      document.getElementById('toggleLabels').addEventListener('change', e => {
+        simState.showLabels = e.target.checked;
+        drawPerspectiveSim();
+      });
+      btnPrevStep.addEventListener('click', () => { if (simState.step > 1) { simState.step--; updateStepUI(); } });
+      btnNextStep.addEventListener('click', () => { if (simState.step < 4) { simState.step++; updateStepUI(); } });
+      document.querySelectorAll('.step-pill').forEach(b => b.addEventListener('click', () => { simState.step = Number(b.dataset.step); updateStepUI(); }));
+      document.getElementById('btnResetSim').addEventListener('click', () => {
+        simState.guRatio = simState.mode === 3 ? 0.22 : 0.32;
+        simState.tlRatio = 0.5;
+        simState.tl3RatioX = 0.5;
+        simState.tl3RatioY = 0.92;
+        simState.step = 4;
+        syncGUSlider();
+        sliderTL.value = '50';
+        valTL.textContent = '50%';
+        updateStepUI();
+      });
+
+      function ptrPos(e, canvas) {
+        const r = canvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+      }
+      function simDown(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const p = ptrPos(e, pCanvas);
+        for (const h of getHandles(p.w, p.h)) {
+          if (Math.hypot(p.x - h.x, p.y - h.y) < 24) {
+            simState.dragging = h.id;
+            try { pCanvas.setPointerCapture(e.pointerId); } catch {}
+            break;
+          }
+        }
+      }
+      function simMove(e) {
+        if (!simState.dragging) return;
+        e.preventDefault();
+        const p = ptrPos(e, pCanvas);
+        if (!p.w || !p.h) return;
+        if (simState.dragging === 'tl3') {
+          const { minTl3Y } = getMode3Bounds();
+          simState.tl3RatioX = Math.max(0.25, Math.min(0.75, p.x / p.w));
+          simState.tl3RatioY = Math.max(minTl3Y, Math.min(0.94, p.y / p.h));
+        } else {
+          const maxGu = simState.mode === 3 ? 0.45 : 0.70;
+          simState.guRatio = Math.max(0.14, Math.min(maxGu, p.y / p.h));
+          syncGUSlider();
+          if (simState.mode === 1) {
+            simState.tlRatio = Math.max(0.12, Math.min(0.88, p.x / p.w));
+          } else {
+            const mRatio = simState.dragging === 'tl1' ? (p.x / p.w) : (1 - p.x / p.w);
+            simState.tlRatio = Math.max(0.15, Math.min(0.85, (0.26 - mRatio) / 0.20));
+          }
+          const tlPct = Math.round(simState.tlRatio * 100);
+          sliderTL.value = String(tlPct);
+          valTL.textContent = `${tlPct}%`;
+        }
+        drawPerspectiveSim();
+      }
+      function simUp(e) {
+        if (!simState.dragging) return;
+        simState.dragging = null;
+        if (e && e.pointerId !== undefined) {
+          try { pCanvas.releasePointerCapture(e.pointerId); } catch {}
+        }
+      }
+      pCanvas.addEventListener('pointerdown', simDown);
+      pCanvas.addEventListener('pointermove', simMove);
+      pCanvas.addEventListener('pointerup', simUp);
+      pCanvas.addEventListener('pointercancel', simUp);
+
+      /* ---------------------------------------------------------
+         5. BAHAGIAN 4: SIMULATOR PENCAHAYAAN (KUBUS, PIRAMID, SILINDER)
+         --------------------------------------------------------- */
+      const lCanvas = document.getElementById('lightingCanvas');
+      const lCtx = lCanvas.getContext('2d');
+      const lightState = { obj: 'cube', angle: 35, showLabels: true };
+
+      function drawLightingSim() {
+        const { w, h } = resizeCanvas(lCanvas, lCtx);
+        lCtx.clearRect(0, 0, w, h);
+
+        const bg = lCtx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#faf9f6');
+        bg.addColorStop(0.68, '#f5f4ef');
+        bg.addColorStop(0.68, '#e5e3da');
+        bg.addColorStop(1, '#eae8e0');
+        lCtx.fillStyle = bg;
+        lCtx.fillRect(0, 0, w, h);
+
+        const rad = (lightState.angle * Math.PI) / 180;
+        const cx = w * 0.5;
+        const sunX = cx - Math.cos(rad) * (w * 0.37);
+        const sunY = h * 0.62 - Math.sin(rad) * (h * 0.48);
+
+        lCtx.save();
+        lCtx.strokeStyle = 'rgba(168, 70, 11, 0.45)';
+        lCtx.lineWidth = 1.8;
+        lCtx.setLineDash([6, 5]);
+        lCtx.beginPath(); lCtx.moveTo(sunX, sunY); lCtx.lineTo(cx, h * 0.56); lCtx.stroke();
+        lCtx.restore();
+
+        const glow = lCtx.createRadialGradient(sunX, sunY, 5, sunX, sunY, 34);
+        glow.addColorStop(0, 'rgba(168, 70, 11, 0.38)');
+        glow.addColorStop(1, 'rgba(168, 70, 11, 0)');
+        lCtx.fillStyle = glow;
+        lCtx.beginPath(); lCtx.arc(sunX, sunY, 34, 0, Math.PI * 2); lCtx.fill();
+        lCtx.fillStyle = '#a8460b';
+        lCtx.beginPath(); lCtx.arc(sunX, sunY, 12, 0, Math.PI * 2); lCtx.fill();
+
+        const dir = -Math.cos(rad);
+        const shadowShift = -dir * w * 0.24;
+        const botY = h * 0.76;
+        const dy = Math.max(18, Math.min(h * 0.085, 26));
+
+        const toneColor = (brightness) => {
+          const l = Math.round(28 + brightness * 65);
+          return `hsl(214, 52%, ${l}%)`;
+        };
+
+        if (lightState.obj === 'cube') {
+          const topFrontY = h * 0.44;
+          const dx = Math.min(w * 0.28, 104);
+          const cTop = { x: cx, y: topFrontY }, cBot = { x: cx, y: botY };
+          const lTop = { x: cx - dx, y: topFrontY - dy }, lBot = { x: cx - dx, y: botY - dy };
+          const rTop = { x: cx + dx, y: topFrontY - dy }, rBot = { x: cx + dx, y: botY - dy };
+          const bTop = { x: cx, y: topFrontY - dy * 1.85 };
+
+          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.beginPath();
+          lCtx.moveTo(lBot.x, lBot.y); lCtx.lineTo(cBot.x, cBot.y); lCtx.lineTo(rBot.x, rBot.y);
+          lCtx.lineTo(rBot.x + shadowShift + Math.min(18, w * 0.03), rBot.y + dy * 0.85);
+          lCtx.lineTo(cBot.x + shadowShift, cBot.y + dy * 1.05);
+          lCtx.lineTo(lBot.x + shadowShift - Math.min(18, w * 0.03), lBot.y + dy * 0.85);
+          lCtx.closePath(); lCtx.fill();
+
+          const bLeft = Math.max(0.15, Math.min(0.95, 0.55 - dir * 0.42));
+          const bRight = Math.max(0.15, Math.min(0.95, 0.55 + dir * 0.42));
+          const bTopVal = Math.max(0.65, 0.92 - Math.abs(dir) * 0.18);
+
+          const face = (pts, col) => {
+            lCtx.beginPath(); pts.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
+            lCtx.closePath(); lCtx.fillStyle = col; lCtx.fill();
+            lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
+          };
+          face([cTop, lTop, bTop, rTop], toneColor(bTopVal));
+          face([cTop, lTop, lBot, cBot], toneColor(bLeft));
+          face([cTop, rTop, rBot, cBot], toneColor(bRight));
+
+          if (lightState.showLabels) {
+            lCtx.font = '500 13px "DM Mono", monospace'; lCtx.textAlign = 'center';
+            lCtx.fillStyle = '#181815';
+            lCtx.fillText(Math.abs(dir) < 0.25 ? 'Cerah' : 'Sederhana', cx, topFrontY - dy + 5);
+            const sideMidY = (topFrontY + botY - dy) * 0.5 + 4;
+            const stagger = dx < 74 ? 9 : 0;
+            lCtx.fillStyle = bLeft > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillText(bLeft > 0.65 ? 'Cerah' : (bLeft < 0.35 ? 'Gelap' : 'Sederhana'), cx - dx * 0.5, sideMidY - stagger);
+            lCtx.fillStyle = bRight > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillText(bRight > 0.65 ? 'Cerah' : (bRight < 0.35 ? 'Gelap' : 'Sederhana'), cx + dx * 0.5, sideMidY + stagger);
+          }
+        } else if (lightState.obj === 'pyramid') {
+          const apex = { x: cx, y: h * 0.28 };
+          const dx = Math.min(w * 0.22, 108);
+          const pL = { x: cx - dx, y: botY - dy * 0.85 };
+          const pC = { x: cx, y: botY };
+          const pR = { x: cx + dx, y: botY - dy * 0.85 };
+          const pBack = { x: cx, y: botY - dy * 1.7 };
+          const tip = { x: cx + shadowShift * 1.45, y: botY + Math.max(8, h * 0.04) };
+
+          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.beginPath();
+          const shadowPoly = shadowShift >= 0 ? [pBack, pR, tip, pC] : [pBack, pC, tip, pL];
+          shadowPoly.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
+          lCtx.closePath(); lCtx.fill();
+
+          const bLeft = Math.max(0.15, Math.min(0.95, 0.58 - dir * 0.42));
+          const bRight = Math.max(0.15, Math.min(0.95, 0.58 + dir * 0.42));
+
+          const tri = (pts, col) => {
+            lCtx.beginPath(); pts.forEach((p, i) => i === 0 ? lCtx.moveTo(p.x, p.y) : lCtx.lineTo(p.x, p.y));
+            lCtx.closePath(); lCtx.fillStyle = col; lCtx.fill();
+            lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.lineJoin = 'round'; lCtx.stroke();
+          };
+          tri([apex, pL, pC], toneColor(bLeft));
+          tri([apex, pC, pR], toneColor(bRight));
+
+          if (lightState.showLabels) {
+            lCtx.font = '500 13px "DM Mono", monospace'; lCtx.textAlign = 'center';
+            const baseLabelY = botY - dy * 1.2;
+            const stagger = dx < 74 ? 9 : 0;
+            lCtx.fillStyle = bLeft > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillText(bLeft > 0.65 ? 'Cerah' : (bLeft < 0.35 ? 'Gelap' : 'Sederhana'), cx - dx * 0.40, baseLabelY - stagger);
+            lCtx.fillStyle = bRight > 0.5 ? '#181815' : '#ffffff';
+            lCtx.fillText(bRight > 0.65 ? 'Cerah' : (bRight < 0.35 ? 'Gelap' : 'Sederhana'), cx + dx * 0.40, baseLabelY + stagger);
+          }
+        } else {
+          const rx = Math.min(w * 0.16, 86);
+          const ry = Math.max(10, Math.min(h * 0.05, 22));
+          const topY = h * 0.36, cylBotY = botY - ry * 0.5;
+
+          lCtx.fillStyle = 'rgba(24, 24, 21, 0.22)';
+          lCtx.beginPath();
+          lCtx.ellipse(cx + shadowShift * 0.75, cylBotY + ry * 0.6, rx * 1.15, ry * 0.95, 0, 0, Math.PI * 2);
+          lCtx.fill();
+
+          const grad = lCtx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+          const highlightPos = Math.max(0.12, Math.min(0.88, 0.5 + dir * 0.38));
+          const leftBright = 0.15 + Math.max(0, -dir) * 0.65;
+          const rightBright = 0.15 + Math.max(0, dir) * 0.65;
+          grad.addColorStop(0, toneColor(leftBright));
+          grad.addColorStop(highlightPos, toneColor(0.95));
+          grad.addColorStop(1, toneColor(rightBright));
+
+          lCtx.fillStyle = grad;
+          lCtx.beginPath();
+          lCtx.moveTo(cx - rx, topY);
+          lCtx.lineTo(cx - rx, cylBotY);
+          lCtx.ellipse(cx, cylBotY, rx, ry, 0, Math.PI, 0, true);
+          lCtx.lineTo(cx + rx, topY);
+          lCtx.closePath();
+          lCtx.fill();
+          lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.stroke();
+
+          lCtx.fillStyle = toneColor(Math.max(0.68, 0.92 - Math.abs(dir) * 0.16));
+          lCtx.beginPath(); lCtx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2); lCtx.fill();
+          lCtx.strokeStyle = '#181815'; lCtx.lineWidth = 2; lCtx.stroke();
+
+          if (lightState.showLabels) {
+            lCtx.font = '500 13px "DM Mono", monospace';
+            const midY = (topY + cylBotY) * 0.5 + 4;
+            if (Math.abs(dir) < 0.24) {
+              lCtx.textAlign = 'center';
+              lCtx.fillStyle = '#181815';
+              lCtx.fillText('Cerah', cx, midY - 7);
+              lCtx.textAlign = 'right';
+              lCtx.fillStyle = '#ffffff';
+              lCtx.fillText('Gelap', cx + rx - 6, midY + 12);
+            } else if (rx < 60) {
+              lCtx.fillStyle = '#181815';
+              lCtx.textAlign = dir < 0 ? 'left' : 'right';
+              lCtx.fillText('Cerah', dir < 0 ? cx - rx + 6 : cx + rx - 6, midY - 6);
+              lCtx.fillStyle = '#ffffff';
+              lCtx.textAlign = dir < 0 ? 'right' : 'left';
+              lCtx.fillText('Gelap', dir < 0 ? cx + rx - 6 : cx - rx + 6, midY + 13);
+            } else {
+              lCtx.textAlign = 'center';
+              lCtx.fillStyle = '#181815';
+              lCtx.fillText('Cerah', cx + dir * rx * 0.45, midY - 5);
+              lCtx.fillStyle = '#ffffff';
+              lCtx.fillText('Gelap', cx - dir * rx * 0.52, midY + 13);
+            }
+          }
+        }
+
+        if (lightState.showLabels) {
+          lCtx.font = '500 13px "DM Mono", monospace'; lCtx.textAlign = 'center';
+          lCtx.fillStyle = '#5b5950';
+          const shadowLabelX = Math.max(58, Math.min(w - 58, cx + shadowShift * 0.85));
+          const shadowLabelY = Math.min(h - 10, botY + Math.max(18, h * 0.09));
+          lCtx.fillText('Bayang Jatuh', shadowLabelX, shadowLabelY);
+          lCtx.textAlign = 'left';
+        }
+      }
+
+      document.querySelectorAll('.light-obj-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lightState.obj = btn.dataset.lightObj;
+          document.querySelectorAll('.light-obj-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          drawLightingSim();
+        });
+      });
+
+      const sliderLightAngle = document.getElementById('sliderLightAngle');
+      const valLightAngle = document.getElementById('valLightAngle');
+      function setLightAngle(deg) {
+        lightState.angle = deg;
+        sliderLightAngle.value = deg;
+        const pos = deg < 70 ? 'Kiri Atas' : (deg > 110 ? 'Kanan Atas' : 'Tengah Atas');
+        valLightAngle.textContent = `${deg}° (${pos})`;
+        drawLightingSim();
+      }
+      sliderLightAngle.addEventListener('input', e => setLightAngle(Number(e.target.value)));
+      document.querySelectorAll('.preset-angle-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLightAngle(Number(btn.dataset.presetAngle)));
+      });
+      document.getElementById('toggleToneLabels').addEventListener('change', e => {
+        lightState.showLabels = e.target.checked;
+        drawLightingSim();
+      });
+
+      /* ---------------------------------------------------------
+         6. BAHAGIAN 5: VIDEO TAMBAHAN (LOCALSTORAGE & DOM SELAMAT)
+         --------------------------------------------------------- */
+      const EXTRA_KEY = 'emodul_perspektif_extra_videos_v2';
+      let extraVideos = [];
+      try {
+        const saved = localStorage.getItem(EXTRA_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+        extraVideos = Array.isArray(parsed) ? parsed.filter(v => v && typeof v.url === 'string') : [];
+      } catch { extraVideos = []; }
+
+      function extractYouTubeId(url) {
+        if (typeof url !== 'string' || !url.trim()) return null;
+        try {
+          const parsed = new URL(url.trim());
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
+          const host = parsed.hostname.toLowerCase();
+          const allowedHosts = new Set([
+            'youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com',
+            'youtu.be', 'www.youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com'
+          ]);
+          if (!allowedHosts.has(host)) return null;
+          let candidate = null;
+          if (host === 'youtu.be' || host === 'www.youtu.be') {
+            candidate = parsed.pathname.split('/').filter(Boolean)[0] || null;
+          } else if (parsed.pathname === '/watch' || parsed.pathname === '/watch/') {
+            candidate = parsed.searchParams.get('v');
+          } else {
+            const seg = parsed.pathname.match(/^\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})(?:\/|$)/);
+            candidate = seg ? seg[1] : null;
+          }
+          return candidate && /^[a-zA-Z0-9_-]{11}$/.test(candidate) ? candidate : null;
+        } catch {
+          return null;
+        }
+      }
+
+      const manageVideoPanel = document.getElementById('manageVideoPanel');
+      const btnToggleManageVideo = document.getElementById('btnToggleManageVideo');
+      btnToggleManageVideo.addEventListener('click', () => {
+        const willOpen = manageVideoPanel.hidden;
+        manageVideoPanel.hidden = !willOpen;
+        btnToggleManageVideo.setAttribute('aria-expanded', String(willOpen));
+      });
+
+      const extraVideosGrid = document.getElementById('extraVideosGrid');
+      function renderExtraVideos() {
+        extraVideosGrid.innerHTML = '';
+        extraVideos.forEach((v, idx) => {
+          const ytId = extractYouTubeId(v.url);
+          if (!ytId) return;
+
+          const card = document.createElement('article');
+          card.className = 'panel stack-sm';
+          card.style.padding = '16px';
+
+          const topRow = document.createElement('div');
+          topRow.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:12px;';
+
+          const titleEl = document.createElement('h4');
+          titleEl.style.fontSize = '16px';
+          titleEl.textContent = v.title || `Video Tambahan ${idx + 1}`;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn btn--dark-ghost';
+          delBtn.style.cssText = 'height:44px; min-width:44px; padding:0 14px; font-size:14px;';
+          delBtn.textContent = 'Padam';
+          delBtn.addEventListener('click', () => {
+            extraVideos.splice(idx, 1);
+            try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraVideos)); } catch {}
+            renderExtraVideos();
+          });
+
+          topRow.appendChild(titleEl);
+          topRow.appendChild(delBtn);
+
+          const frameWrap = document.createElement('div');
+          frameWrap.className = 'video-frame';
+          const iframe = document.createElement('iframe');
+          iframe.src = `https://www.youtube.com/embed/${ytId}?rel=0`;
+          iframe.title = v.title;
+          iframe.allowFullscreen = true;
+          frameWrap.appendChild(iframe);
+
+          card.appendChild(topRow);
+          card.appendChild(frameWrap);
+          extraVideosGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btnSaveExtraVideo').addEventListener('click', () => {
+        const titleEl = document.getElementById('extraVideoTitle');
+        const urlEl = document.getElementById('extraVideoUrl');
+        const msgEl = document.getElementById('extraVideoMsg');
+        const ytId = extractYouTubeId(urlEl.value);
+        if (!ytId) {
+          msgEl.textContent = 'Pautan YouTube tidak sah. Sila masukkan pautan penuh YouTube.';
+          msgEl.hidden = false;
+          return;
+        }
+        msgEl.hidden = true;
+        extraVideos.push({ title: titleEl.value.trim() || `Video Tambahan ${extraVideos.length + 1}`, url: urlEl.value.trim() });
+        try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraVideos)); } catch {}
+        titleEl.value = '';
+        urlEl.value = '';
+        renderExtraVideos();
+      });
+      renderExtraVideos();
+
+      /* ---------------------------------------------------------
+         7. BAHAGIAN 6: LATIHAN LUKISAN PERSPEKTIF PRODUK MUDAH
+         --------------------------------------------------------- */
+      const pgCanvas = document.getElementById('practiceGuideCanvas');
+      const pgCtx = pgCanvas.getContext('2d');
+      const pdCanvas = document.getElementById('practiceDrawCanvas');
+      const pdCtx = pdCanvas.getContext('2d');
+      const btnUndoDraw = document.getElementById('btnUndoDraw');
+      const btnClearDraw = document.getElementById('btnClearDraw');
+      const btnSaveDraw = document.getElementById('btnSaveDraw');
+      const drawStatusToast = document.getElementById('drawStatusToast');
+      const prodGuideTitle = document.getElementById('prodGuideTitle');
+      const prodGuideDesc = document.getElementById('prodGuideDesc');
+
+      const practiceProducts = {
+        bongkah: {
+          title: 'Bongkah Reka Bentuk',
+          desc: 'Lakar bentuk asas bongkah kotak bertingkat dalam perspektif 2 titik. Pastikan garisan sisi kiri menumpu ke TL1, sisi kanan ke TL2, dan semua garisan menegak kekal selari.'
+        },
+        jam: {
+          title: 'Jam Meja Mini',
+          desc: 'Lakar jam meja mini dalam perspektif 2 titik lengkap dengan bingkai paparan masa di permukaan hadapan. Gunakan garisan binaan nipis untuk mengunjurkan bingkai muka jam ke TL1 sebelum menebalkan objek.'
+        },
+        rak: {
+          title: 'Kotak Penyimpanan',
+          desc: 'Lakar kotak penyimpanan terbuka berpetak dalam perspektif 2 titik. Unjurkan ketebalan dinding atas dan pembahagi ruang dalaman ke TL1 dan TL2 agar kedalaman ruang jelas.'
+        }
+      };
+
+      const practiceState = {
+        product: 'bongkah',
+        tool: 'guide',
+        lightDir: 'left',
+        showGrid: true,
+        showGhost: true,
+        drawing: false,
+        activePointerId: null,
+        hasMoved: false,
+        lastX: 0,
+        lastY: 0,
+        rulerStart: null,
+        rulerSnapshot: null
+      };
+
+      const MAX_UNDO_STEPS = 25;
+      let practiceUndoHistory = [];
+      let practiceLastSize = { w: 0, h: 0 };
+      let practiceRestoreGen = 0;
+      let drawToastTimer = null;
+
+      function showDrawToast(msg) {
+        if (drawToastTimer) {
+          clearTimeout(drawToastTimer);
+          drawToastTimer = null;
+        }
+        drawStatusToast.textContent = msg;
+        drawStatusToast.hidden = false;
+        drawToastTimer = setTimeout(() => {
+          drawStatusToast.hidden = true;
+          drawToastTimer = null;
+        }, 2200);
+      }
+
+      function syncUndoButton() {
+        btnUndoDraw.disabled = practiceUndoHistory.length <= 1;
+      }
+
+      function pushPracticeUndoState() {
+        try {
+          const url = pdCanvas.toDataURL('image/png');
+          if (practiceUndoHistory[practiceUndoHistory.length - 1] === url) return;
+          practiceUndoHistory.push(url);
+          if (practiceUndoHistory.length > MAX_UNDO_STEPS + 1) {
+            practiceUndoHistory.shift();
+          }
+          syncUndoButton();
+        } catch {}
+      }
+
+      function restorePracticeFromDataUrl(dataUrl) {
+        const w = practiceLastSize.w || pdCanvas.parentElement.clientWidth;
+        const h = practiceLastSize.h || pdCanvas.parentElement.clientHeight;
+        if (!w || !h || !dataUrl) return;
+        const gen = ++practiceRestoreGen;
+        const img = new Image();
+        img.onload = () => {
+          if (gen !== practiceRestoreGen) return;
+          pdCtx.save();
+          pdCtx.globalCompositeOperation = 'source-over';
+          pdCtx.clearRect(0, 0, w, h);
+          pdCtx.drawImage(img, 0, 0, w, h);
+          pdCtx.restore();
+        };
+        img.src = dataUrl;
+      }
+
+      function drawPracticeGuide() {
+        const { w, h } = resizeCanvas(pgCanvas, pgCtx);
+        if (!w || !h) return;
+
+        pgCtx.clearRect(0, 0, w, h);
+        pgCtx.fillStyle = '#ffffff';
+        pgCtx.fillRect(0, 0, w, h);
+
+        // Grid kejuruteraan halus
+        pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.055)';
+        pgCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 28) { pgCtx.beginPath(); pgCtx.moveTo(x, 0); pgCtx.lineTo(x, h); pgCtx.stroke(); }
+        for (let y = 0; y < h; y += 28) { pgCtx.beginPath(); pgCtx.moveTo(0, y); pgCtx.lineTo(w, y); pgCtx.stroke(); }
+
+        const guY = w < 380 ? h * 0.37 : h * 0.34;
+        const gbY = h * 0.86;
+        const tl1 = { x: w * 0.08, y: guY };
+        const tl2 = { x: w * 0.92, y: guY };
+
+        // Penunjuk Sumber Cahaya di bahagian atas (bebas bertindih dengan GU/TL1/TL2)
+        const isLeftLight = practiceState.lightDir === 'left';
+        const sunX = isLeftLight ? 18 : w - 18;
+        const sunY = 16;
+        pgCtx.save();
+        pgCtx.fillStyle = 'rgba(168, 70, 11, 0.16)';
+        pgCtx.beginPath(); pgCtx.arc(sunX, sunY, 12, 0, Math.PI * 2); pgCtx.fill();
+        pgCtx.fillStyle = '#a8460b';
+        pgCtx.beginPath(); pgCtx.arc(sunX, sunY, 5.5, 0, Math.PI * 2); pgCtx.fill();
+
+        const rayDx = Math.min(38, w * 0.11);
+        const rayDy = Math.min(12, h * 0.05);
+        const targetRayX = isLeftLight ? sunX + rayDx : sunX - rayDx;
+        const targetRayY = sunY + rayDy;
+        pgCtx.strokeStyle = 'rgba(168, 70, 11, 0.5)';
+        pgCtx.lineWidth = 1.4;
+        pgCtx.setLineDash([4, 3]);
+        pgCtx.beginPath();
+        pgCtx.moveTo(sunX + (isLeftLight ? 8 : -8), sunY + 4);
+        pgCtx.lineTo(targetRayX, targetRayY);
+        pgCtx.stroke();
+        pgCtx.setLineDash([]);
+
+        pgCtx.font = '500 13px "DM Mono", monospace';
+        pgCtx.fillStyle = '#a8460b';
+        pgCtx.textAlign = isLeftLight ? 'left' : 'right';
+        pgCtx.fillText(w < 380 ? 'Cahaya' : 'Sumber Cahaya', isLeftLight ? sunX + 12 : sunX - 12, sunY + 4);
+        pgCtx.restore();
+
+        if (practiceState.showGrid) {
+          pgCtx.save();
+          pgCtx.strokeStyle = '#1d4ed8';
+          pgCtx.lineWidth = 1.3;
+          pgCtx.setLineDash([7, 5]);
+          pgCtx.beginPath(); pgCtx.moveTo(0, guY); pgCtx.lineTo(w, guY); pgCtx.stroke();
+
+          pgCtx.strokeStyle = '#1b6b46';
+          pgCtx.setLineDash([]);
+          pgCtx.beginPath(); pgCtx.moveTo(0, gbY); pgCtx.lineTo(w, gbY); pgCtx.stroke();
+          pgCtx.restore();
+
+          // Titik Lenyap TL1 & TL2
+          [
+            { pt: tl1, label: 'TL1' },
+            { pt: tl2, label: 'TL2' }
+          ].forEach(({ pt, label }) => {
+            pgCtx.beginPath();
+            pgCtx.arc(pt.x, pt.y, 5.5, 0, Math.PI * 2);
+            pgCtx.fillStyle = '#a8460b';
+            pgCtx.fill();
+            pgCtx.strokeStyle = '#ffffff';
+            pgCtx.lineWidth = 1.8;
+            pgCtx.stroke();
+
+            pgCtx.font = '500 13px "DM Mono", monospace';
+            pgCtx.fillStyle = '#a8460b';
+            pgCtx.textAlign = 'center';
+            pgCtx.fillText(label, pt.x, guY - 10);
+          });
+
+          // Label GU di tengah antara TL1 dan TL2
+          pgCtx.font = '500 13px "DM Mono", monospace';
+          const guText = w < 380 ? 'GU' : 'Garis Ufuk (GU)';
+          const guTextW = pgCtx.measureText(guText).width + 10;
+          pgCtx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+          pgCtx.fillRect(w * 0.5 - guTextW * 0.5, guY - 22, guTextW, 16);
+          pgCtx.fillStyle = '#1d4ed8';
+          pgCtx.textAlign = 'center';
+          pgCtx.fillText(guText, w * 0.5, guY - 9);
+
+          // Label GB di kiri bawah
+          pgCtx.textAlign = 'left';
+          pgCtx.fillStyle = '#1b6b46';
+          pgCtx.fillText(w < 380 ? 'GB' : 'Garis Bumi (GB)', 12, Math.min(h - 8, gbY + 16));
+        }
+
+        if (practiceState.showGhost) {
+          const cx = w * 0.5;
+          const ghostRay = (a, b) => {
+            pgCtx.save();
+            pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.22)';
+            pgCtx.lineWidth = 1;
+            pgCtx.setLineDash([3, 4]);
+            pgCtx.beginPath(); pgCtx.moveTo(a.x, a.y); pgCtx.lineTo(b.x, b.y); pgCtx.stroke();
+            pgCtx.restore();
+          };
+          const ghostEdge = (a, b) => {
+            pgCtx.save();
+            pgCtx.strokeStyle = 'rgba(29, 78, 216, 0.42)';
+            pgCtx.lineWidth = 1.5;
+            pgCtx.setLineDash([5, 4]);
+            pgCtx.beginPath(); pgCtx.moveTo(a.x, a.y); pgCtx.lineTo(b.x, b.y); pgCtx.stroke();
+            pgCtx.restore();
+          };
+          const drawShadowGuide = (lBot, cBot, rBot) => {
+            const shiftX = (isLeftLight ? 1 : -1) * w * 0.14;
+            const shiftY = h * 0.04;
+            const bBot = intersect(lBot, tl2, rBot, tl1);
+            const poly = isLeftLight
+              ? [cBot, rBot, { x: rBot.x + shiftX, y: rBot.y + shiftY }, { x: cBot.x + shiftX, y: cBot.y + shiftY }]
+              : [cBot, lBot, { x: lBot.x + shiftX, y: lBot.y + shiftY }, { x: cBot.x + shiftX, y: cBot.y + shiftY }];
+            // Sambung dari bBot untuk kedalaman bayang yang kemas
+            const polyFull = isLeftLight
+              ? [cBot, rBot, bBot, { x: bBot.x + shiftX, y: bBot.y + shiftY }, { x: rBot.x + shiftX, y: rBot.y + shiftY }, { x: cBot.x + shiftX, y: cBot.y + shiftY }]
+              : [cBot, lBot, bBot, { x: bBot.x + shiftX, y: bBot.y + shiftY }, { x: lBot.x + shiftX, y: lBot.y + shiftY }, { x: cBot.x + shiftX, y: cBot.y + shiftY }];
+            void poly;
+            pgCtx.save();
+            pgCtx.fillStyle = 'rgba(24, 24, 21, 0.07)';
+            pgCtx.strokeStyle = 'rgba(168, 70, 11, 0.32)';
+            pgCtx.lineWidth = 1.1;
+            pgCtx.setLineDash([4, 4]);
+            pgCtx.beginPath();
+            polyFull.forEach((p, i) => i === 0 ? pgCtx.moveTo(p.x, p.y) : pgCtx.lineTo(p.x, p.y));
+            pgCtx.closePath();
+            pgCtx.fill();
+            pgCtx.stroke();
+            pgCtx.restore();
+          };
+
+          if (practiceState.product === 'bongkah') {
+            const cTop = { x: cx, y: h * 0.44 };
+            const cBot = { x: cx, y: gbY };
+            const cMid = lerpPt(cTop, cBot, 0.48);
+            const lTop = lerpPt(cTop, tl1, 0.28);
+            const lBot = lerpPt(cBot, tl1, 0.28);
+            const rMid = lerpPt(cMid, tl2, 0.28);
+            const rBot = lerpPt(cBot, tl2, 0.28);
+            const rTopCrate = lerpPt(cTop, tl2, 0.28);
+
+            // Takik bertingkat di sisi kanan
+            const mTop = lerpPt(cTop, tl2, 0.14);
+            const mMid = intersect({ x: mTop.x, y: 0 }, { x: mTop.x, y: h }, cMid, tl2);
+            const mBackTop = intersect(mTop, tl1, lTop, tl2);
+            const lMid = lerpPt(cMid, tl1, 0.28);
+            const mBackMid = intersect(mMid, tl1, lMid, tl2);
+            const rBackMid = intersect(rMid, tl1, lMid, tl2);
+
+            drawShadowGuide(lBot, cBot, rBot);
+            [cTop, cBot, mMid, rMid].forEach(p => ghostRay(p, tl1));
+            [cTop, cBot, lTop, cMid].forEach(p => ghostRay(p, tl2));
+
+            // Garis rujukan bentuk bongkah bertingkat
+            ghostEdge(cTop, cBot);
+            ghostEdge(cTop, lTop);
+            ghostEdge(lTop, lBot);
+            ghostEdge(lBot, cBot);
+            ghostEdge(cTop, mTop);
+            ghostEdge(mTop, mBackTop);
+            ghostEdge(mBackTop, lTop);
+            ghostEdge(mTop, mMid);
+            ghostEdge(mMid, rMid);
+            ghostEdge(rMid, rBot);
+            ghostEdge(rBot, cBot);
+            ghostEdge(mMid, mBackMid);
+            ghostEdge(mBackMid, mBackTop);
+            ghostEdge(mBackMid, rBackMid);
+            ghostEdge(rBackMid, rMid);
+            ghostRay(rTopCrate, lTop);
+          } else if (practiceState.product === 'jam') {
+            const cTop = { x: cx, y: h * 0.48 };
+            const cBot = { x: cx, y: gbY };
+            const lTop = lerpPt(cTop, tl1, 0.28);
+            const lBot = lerpPt(cBot, tl1, 0.28);
+            const rTop = lerpPt(cTop, tl2, 0.17);
+            const rBot = lerpPt(cBot, tl2, 0.17);
+            const bTop = intersect(lTop, tl2, rTop, tl1);
+
+            drawShadowGuide(lBot, cBot, rBot);
+            ghostRay(cTop, tl1); ghostRay(cBot, tl1);
+            ghostRay(cTop, tl2); ghostRay(cBot, tl2);
+            ghostRay(lTop, tl2); ghostRay(rTop, tl1);
+
+            ghostEdge(cTop, cBot);
+            ghostEdge(cTop, lTop); ghostEdge(lTop, lBot); ghostEdge(lBot, cBot);
+            ghostEdge(cTop, rTop); ghostEdge(rTop, rBot); ghostEdge(rBot, cBot);
+            ghostEdge(lTop, bTop); ghostEdge(rTop, bTop);
+
+            // Bingkai muka jam di sisi hadapan kiri
+            const inset1Top = lerpPt(cTop, cBot, 0.18);
+            const inset1Bot = lerpPt(cTop, cBot, 0.82);
+            const faceEdgeTop = lerpPt(inset1Top, tl1, 0.28);
+            const faceEdgeBot = lerpPt(inset1Bot, tl1, 0.28);
+            const fTR = lerpPt(inset1Top, faceEdgeTop, 0.16);
+            const fTL = lerpPt(inset1Top, faceEdgeTop, 0.84);
+            const fBR = lerpPt(inset1Bot, faceEdgeBot, 0.16);
+            const fBL = lerpPt(inset1Bot, faceEdgeBot, 0.84);
+            ghostEdge(fTR, fTL); ghostEdge(fTL, fBL); ghostEdge(fBL, fBR); ghostEdge(fBR, fTR);
+
+            // Petunjuk pusat & jarum jam
+            const dialCenter = intersect(fTR, fBL, fTL, fBR);
+            const hand12 = lerpPt(fTR, fTL, 0.5);
+            const hand3 = lerpPt(fTR, fBR, 0.5);
+            ghostEdge(dialCenter, lerpPt(dialCenter, hand12, 0.65));
+            ghostEdge(dialCenter, lerpPt(dialCenter, hand3, 0.55));
+          } else {
+            const cTop = { x: cx, y: h * 0.52 };
+            const cBot = { x: cx, y: gbY };
+            const lTop = lerpPt(cTop, tl1, 0.30);
+            const lBot = lerpPt(cBot, tl1, 0.30);
+            const rTop = lerpPt(cTop, tl2, 0.26);
+            const rBot = lerpPt(cBot, tl2, 0.26);
+            const bTop = intersect(lTop, tl2, rTop, tl1);
+
+            drawShadowGuide(lBot, cBot, rBot);
+            ghostRay(cTop, tl1); ghostRay(cBot, tl1);
+            ghostRay(cTop, tl2); ghostRay(cBot, tl2);
+            ghostRay(lTop, tl2); ghostRay(rTop, tl1);
+
+            ghostEdge(cTop, cBot);
+            ghostEdge(cTop, lTop); ghostEdge(lTop, lBot); ghostEdge(lBot, cBot);
+            ghostEdge(cTop, rTop); ghostEdge(rTop, rBot); ghostEdge(rBot, cBot);
+            ghostEdge(lTop, bTop); ghostEdge(rTop, bTop);
+
+            // Dinding dalam & pembahagi petak kotak penyimpanan terbuka
+            const wallL = lerpPt(cTop, lTop, 0.12);
+            const wallR = lerpPt(cTop, rTop, 0.12);
+            const wallBackL = lerpPt(bTop, lTop, 0.12);
+            const wallBackR = lerpPt(bTop, rTop, 0.12);
+            const inC = intersect(wallL, tl2, wallR, tl1);
+            const inL = intersect(wallR, tl1, wallBackL, tl2);
+            const inR = intersect(wallL, tl2, wallBackR, tl1);
+            const inB = intersect(inL, tl2, inR, tl1);
+            const dropB = { x: inB.x, y: inB.y + (cBot.y - cTop.y) * 0.45 };
+            const divA = lerpPt(inC, inL, 0.5);
+            const divB = intersect(divA, tl2, inR, inB);
+
+            ghostEdge(inC, inL); ghostEdge(inL, inB); ghostEdge(inB, inR); ghostEdge(inR, inC);
+            ghostEdge(inB, dropB);
+            ghostEdge(divA, divB);
+          }
+        }
+      }
+
+      function initPracticeCanvases(preserveDrawing = false) {
+        const parent = pdCanvas.parentElement;
+        if (!parent) return;
+        const w = parent.clientWidth || parent.getBoundingClientRect().width;
+        const h = parent.clientHeight || parent.getBoundingClientRect().height;
+        if (!w || !h) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const tw = Math.max(1, Math.floor(w * dpr));
+        const th = Math.max(1, Math.floor(h * dpr));
+        const sizeChanged = practiceLastSize.w !== w || practiceLastSize.h !== h || pdCanvas.width !== tw || pdCanvas.height !== th;
+
+        if (sizeChanged) {
+          let snapshotUrl = null;
+          if (preserveDrawing && pdCanvas.width > 0 && pdCanvas.height > 0) {
+            try { snapshotUrl = pdCanvas.toDataURL('image/png'); } catch {}
+          }
+          pdCanvas.width = tw;
+          pdCanvas.height = th;
+          pdCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          practiceLastSize = { w, h };
+
+          if (snapshotUrl) {
+            restorePracticeFromDataUrl(snapshotUrl);
+          } else if (practiceUndoHistory.length === 0) {
+            try { practiceUndoHistory = [pdCanvas.toDataURL('image/png')]; } catch {}
+            syncUndoButton();
+          }
+        } else {
+          pdCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        drawPracticeGuide();
+      }
+
+      function applyPracticeToolStyle(ctx, tool) {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0, 0, 0, 1)';
+          ctx.fillStyle = 'rgba(0, 0, 0, 1)';
+          ctx.lineWidth = 18;
+        } else if (tool === 'guide') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = 'rgba(29, 78, 216, 0.45)';
+          ctx.fillStyle = 'rgba(29, 78, 216, 0.45)';
+          ctx.lineWidth = 1.4;
+        } else if (tool === 'object') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = '#181815';
+          ctx.fillStyle = '#181815';
+          ctx.lineWidth = 3.2;
+        } else if (tool === 'ruler') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = '#181815';
+          ctx.fillStyle = '#181815';
+          ctx.lineWidth = 2.6;
+        } else if (tool === 'shade-mid') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = 'rgba(24, 24, 21, 0.16)';
+          ctx.fillStyle = 'rgba(24, 24, 21, 0.16)';
+          ctx.lineWidth = 10;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = 'rgba(24, 24, 21, 0.34)';
+          ctx.fillStyle = 'rgba(24, 24, 21, 0.34)';
+          ctx.lineWidth = 14;
+        }
+      }
+
+      pdCanvas.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        const p = ptrPos(e, pdCanvas);
+        if (!p.w || !p.h) return;
+
+        practiceState.drawing = true;
+        practiceState.activePointerId = e.pointerId;
+        practiceState.hasMoved = false;
+        practiceState.lastX = p.x;
+        practiceState.lastY = p.y;
+
+        try { pdCanvas.setPointerCapture(e.pointerId); } catch {}
+
+        if (practiceState.tool === 'ruler') {
+          practiceState.rulerStart = { x: p.x, y: p.y };
+          practiceState.rulerSnapshot = pdCtx.getImageData(0, 0, pdCanvas.width, pdCanvas.height);
+        } else {
+          practiceState.rulerSnapshot = null;
+        }
+      });
+
+      pdCanvas.addEventListener('pointermove', e => {
+        if (!practiceState.drawing || e.pointerId !== practiceState.activePointerId) return;
+        e.preventDefault();
+        const p = ptrPos(e, pdCanvas);
+
+        if (practiceState.tool === 'ruler' && practiceState.rulerSnapshot && practiceState.rulerStart) {
+          pdCtx.putImageData(practiceState.rulerSnapshot, 0, 0);
+          pdCtx.save();
+          applyPracticeToolStyle(pdCtx, 'ruler');
+          pdCtx.beginPath();
+          pdCtx.moveTo(practiceState.rulerStart.x, practiceState.rulerStart.y);
+          pdCtx.lineTo(p.x, p.y);
+          pdCtx.stroke();
+          pdCtx.restore();
+          practiceState.hasMoved = true;
+        } else {
+          const dist = Math.hypot(p.x - practiceState.lastX, p.y - practiceState.lastY);
+          if (dist >= 0.5) {
+            pdCtx.save();
+            applyPracticeToolStyle(pdCtx, practiceState.tool);
+            pdCtx.beginPath();
+            pdCtx.moveTo(practiceState.lastX, practiceState.lastY);
+            pdCtx.lineTo(p.x, p.y);
+            pdCtx.stroke();
+            pdCtx.restore();
+            practiceState.lastX = p.x;
+            practiceState.lastY = p.y;
+            practiceState.hasMoved = true;
+          }
+        }
+      });
+
+      function finishPracticeStroke(e, cancelled = false) {
+        if (!practiceState.drawing || e.pointerId !== practiceState.activePointerId) return;
+        const p = ptrPos(e, pdCanvas);
+
+        if (cancelled) {
+          if (practiceState.tool === 'ruler' && practiceState.rulerSnapshot) {
+            pdCtx.putImageData(practiceState.rulerSnapshot, 0, 0);
+          }
+        } else if (practiceState.tool === 'ruler' && practiceState.rulerSnapshot && practiceState.rulerStart) {
+          pdCtx.putImageData(practiceState.rulerSnapshot, 0, 0);
+          const dist = Math.hypot(p.x - practiceState.rulerStart.x, p.y - practiceState.rulerStart.y);
+          if (dist >= 2) {
+            pdCtx.save();
+            applyPracticeToolStyle(pdCtx, 'ruler');
+            pdCtx.beginPath();
+            pdCtx.moveTo(practiceState.rulerStart.x, practiceState.rulerStart.y);
+            pdCtx.lineTo(p.x, p.y);
+            pdCtx.stroke();
+            pdCtx.restore();
+            pushPracticeUndoState();
+          }
+        } else {
+          if (!practiceState.hasMoved) {
+            pdCtx.save();
+            applyPracticeToolStyle(pdCtx, practiceState.tool);
+            const r = Math.max(1.2, pdCtx.lineWidth * 0.5);
+            pdCtx.beginPath();
+            pdCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+            pdCtx.fill();
+            pdCtx.restore();
+          }
+          pushPracticeUndoState();
+        }
+
+        pdCtx.globalCompositeOperation = 'source-over';
+        practiceState.drawing = false;
+        practiceState.activePointerId = null;
+        practiceState.rulerStart = null;
+        practiceState.rulerSnapshot = null;
+        try { pdCanvas.releasePointerCapture(e.pointerId); } catch {}
+      }
+
+      pdCanvas.addEventListener('pointerup', e => finishPracticeStroke(e, false));
+      pdCanvas.addEventListener('pointercancel', e => finishPracticeStroke(e, true));
+
+      document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.tool = btn.dataset.tool;
+          document.querySelectorAll('.draw-tool-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+        });
+      });
+
+      document.querySelectorAll('.prod-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.product = btn.dataset.product;
+          document.querySelectorAll('.prod-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          const info = practiceProducts[practiceState.product];
+          if (info) {
+            prodGuideTitle.textContent = info.title;
+            prodGuideDesc.textContent = info.desc;
+          }
+          drawPracticeGuide();
+        });
+      });
+
+      document.querySelectorAll('.light-dir-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          practiceState.lightDir = btn.dataset.lightDir;
+          document.querySelectorAll('.light-dir-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          drawPracticeGuide();
+        });
+      });
+
+      document.getElementById('togglePracticeGrid').addEventListener('change', e => {
+        practiceState.showGrid = e.target.checked;
+        drawPracticeGuide();
+      });
+
+      document.getElementById('togglePracticeGhost').addEventListener('change', e => {
+        practiceState.showGhost = e.target.checked;
+        drawPracticeGuide();
+      });
+
+      btnUndoDraw.addEventListener('click', () => {
+        if (practiceUndoHistory.length <= 1) return;
+        practiceUndoHistory.pop();
+        const prevUrl = practiceUndoHistory[practiceUndoHistory.length - 1];
+        syncUndoButton();
+        restorePracticeFromDataUrl(prevUrl);
+      });
+
+      btnClearDraw.addEventListener('click', () => {
+        const w = practiceLastSize.w || pdCanvas.parentElement.clientWidth;
+        const h = practiceLastSize.h || pdCanvas.parentElement.clientHeight;
+        pdCtx.save();
+        pdCtx.globalCompositeOperation = 'source-over';
+        pdCtx.clearRect(0, 0, w, h);
+        pdCtx.restore();
+        pushPracticeUndoState();
+        showDrawToast('Kanvas lakaran dikosongkan.');
+      });
+
+      btnSaveDraw.addEventListener('click', () => {
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = Math.max(1, pgCanvas.width);
+        exportCanvas.height = Math.max(1, pgCanvas.height);
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.fillStyle = '#ffffff';
+        eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+        eCtx.drawImage(pgCanvas, 0, 0);
+        eCtx.drawImage(pdCanvas, 0, 0);
+
+        const filename = `latihan-perspektif-${practiceState.product}.png`;
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = exportCanvas.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showDrawToast(`Lakaran dimuat turun: ${filename}`);
+      });
+
+      /* ---------------------------------------------------------
+         8. BAHAGIAN 7: KUIZ 6 SOALAN & SEMAKAN PAK-21
+         --------------------------------------------------------- */
+      const quizData = [
+        {
+          q: '1. Apakah peranan Garis Ufuk (GU) dalam lukisan perspektif?',
+          opts: ['Menunjukkan permukaan lantai objek', 'Mewakili aras mata pemerhati tempat letaknya Titik Lenyap', 'Menentukan arah bayang jatuh', 'Menebalkan garisan objek'],
+          ans: 1,
+          exp: 'Garis Ufuk (GU) mewakili paras mata pemerhati dan menjadi tempat kedudukan Titik Lenyap.'
+        },
+        {
+          q: '2. Perspektif manakah yang mempunyai 2 Titik Lenyap di kiri dan kanan pada Garis Ufuk?',
+          opts: ['Perspektif 1 Titik', 'Perspektif 2 Titik', 'Perspektif 3 Titik', 'Lukisan 2D'],
+          ans: 1,
+          exp: 'Perspektif 2 Titik mempunyai 2 TL pada GU dan sangat sesuai untuk melukis sudut/bucu objek.'
+        },
+        {
+          q: '3. Dalam Perspektif 3 Titik, apakah ciri utama garisan menegak objek?',
+          opts: ['Kekal selari antara satu sama lain', 'Menjadi garisan melengkung', 'Tiada garisan menegak selari; semuanya menumpu ke TL3', 'Hilang sepenuhnya'],
+          ans: 2,
+          exp: 'TL3 di atas atau di bawah GU menyebabkan semua garisan menegak turut menumpu, menghasilkan pandangan mata burung atau mata cacing.'
+        },
+        {
+          q: '4. Jika cahaya datang dari sebelah KIRI pada sebuah Piramid, permukaan manakah yang paling cerah?',
+          opts: ['Permukaan sebelah kiri yang menghadap cahaya', 'Permukaan sebelah kanan', 'Kawasan bayang jatuh di lantai', 'Bahagian bawah tapak'],
+          ans: 0,
+          exp: 'Permukaan yang menghadap terus ke arah sumber cahaya sentiasa menerima zon ton paling cerah (Highlight).'
+        },
+        {
+          q: '5. Bagaimanakah rupa ton pencahayaan pada permukaan melengkung sebuah Silinder?',
+          opts: ['Berubah secara mendadak tanpa peralihan', 'Berubah secara gradasi halus daripada cerah ke sederhana gelap dan gelap', 'Semua permukaan berwarna sama rata', 'Tiada bayang jatuh'],
+          ans: 1,
+          exp: 'Permukaan silinder yang melengkung menghasilkan peralihan gradasi ton yang halus daripada cerah ke gelap.'
+        },
+        {
+          q: '6. Apakah langkah kemasan penting untuk mencapai Tahap Penguasaan 6 (TP 6)?',
+          opts: ['Membiarkan garisan binaan tebal dan berselerak', 'Memadam garisan binaan berlebihan supaya bersih dan menebalkan garisan objek dengan kemas', 'Mengabaikan arah sumber cahaya', 'Melukis tanpa pembaris'],
+          ans: 1,
+          exp: 'TP 6 memerlukan kesan pencahayaan yang tepat berserta kemasan yang bersih dan garisan objek yang jelas.'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      const quizScoreBadge = document.getElementById('quizScoreBadge');
+      const quizProgressBar = document.getElementById('quizProgressBar');
+      const quizSummary = document.getElementById('quizSummary');
+      let answered = 0, score = 0;
+
+      function renderQuiz() {
+        answered = 0; score = 0;
+        quizScoreBadge.textContent = `Skor: 0 / ${quizData.length}`;
+        quizProgressBar.style.width = '0%';
+        quizSummary.hidden = true;
+        quizContainer.innerHTML = '';
+
+        quizData.forEach((item, qi) => {
+          const box = document.createElement('div');
+          box.className = 'quiz-item';
+
+          const qText = document.createElement('p');
+          qText.style.fontWeight = '700';
+          qText.textContent = item.q;
+          box.appendChild(qText);
+
+          const optsDiv = document.createElement('div');
+          optsDiv.className = 'quiz-opts';
+
+          const expDiv = document.createElement('div');
+          expDiv.setAttribute('aria-live', 'polite');
+          expDiv.hidden = true;
+
+          item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.addEventListener('click', () => {
+              if (optsDiv.dataset.locked) return;
+              optsDiv.dataset.locked = 'true';
+              answered++;
+              Array.from(optsDiv.children).forEach(b => b.disabled = true);
+
+              if (oi === item.ans) {
+                score++;
+                btn.classList.add('is-correct');
+                expDiv.className = 'quiz-exp';
+                expDiv.style.cssText = 'border-color:#1b6b46; background:rgba(27,107,70,0.08); color:#181815;';
+                expDiv.textContent = `Tepat. ${item.exp}`;
+              } else {
+                btn.classList.add('is-wrong');
+                optsDiv.children[item.ans].classList.add('is-correct');
+                expDiv.className = 'quiz-exp';
+                expDiv.style.cssText = 'border-color:#a8460b; background:rgba(168,70,11,0.08); color:#181815;';
+                expDiv.textContent = `Kurang tepat. ${item.exp}`;
+              }
+              expDiv.hidden = false;
+              quizScoreBadge.textContent = `Skor: ${score} / ${quizData.length}`;
+              quizProgressBar.style.width = `${Math.round((answered / quizData.length) * 100)}%`;
+
+              if (answered === quizData.length) {
+                quizSummary.hidden = false;
+                const tp = score === 6 ? 'TP 6' : (score >= 5 ? 'TP 5' : (score >= 3 ? 'TP 4' : 'TP 3'));
+                const tpColor = score >= 5 ? '#1b6b46' : (score >= 3 ? '#1d4ed8' : '#a8460b');
+                const tpBg = score >= 5 ? 'rgba(27, 107, 70, 0.08)' : (score >= 3 ? 'rgba(29, 78, 216, 0.07)' : 'rgba(168, 70, 11, 0.08)');
+                quizSummary.style.borderColor = tpColor;
+                quizSummary.style.background = tpBg;
+                const quizTPBadge = document.getElementById('quizTPBadge');
+                quizTPBadge.textContent = `Anggaran: ${tp}`;
+                quizTPBadge.style.background = tpColor;
+                quizTPBadge.style.borderColor = tpColor;
+                document.getElementById('quizSummaryText').textContent = score >= 5
+                  ? `Syabas! Anda memperoleh ${score}/${quizData.length}. Penguasaan konsep lukisan perspektif dan pencahayaan anda sangat cemerlang.`
+                  : `Anda memperoleh ${score}/${quizData.length}. Cuba semak semula Bahagian 2 dan Simulator untuk mengukuhkan kefahaman.`;
+              }
+            });
+            optsDiv.appendChild(btn);
+          });
+
+          box.appendChild(optsDiv);
+          box.appendChild(expDiv);
+          quizContainer.appendChild(box);
+        });
+      }
+      document.getElementById('btnResetQuiz').addEventListener('click', renderQuiz);
+      renderQuiz();
+
+      const peerChecks = document.querySelectorAll('.peer-check');
+      const peerTPBadge = document.getElementById('peerTPBadge');
+      const peerFeedbackBox = document.getElementById('peerFeedbackBox');
+      function updatePeer() {
+        const count = Array.from(peerChecks).filter(c => c.checked).length;
+        if (count === 0) {
+          peerTPBadge.textContent = 'Belum Disemak';
+          peerTPBadge.style.cssText = '';
+          peerFeedbackBox.textContent = 'Tandakan kotak semakan di atas untuk mengira anggaran Tahap Penguasaan (TP 5 / TP 6) secara automatik.';
+        } else if (count === 4) {
+          peerTPBadge.textContent = 'Mencapai TP 6';
+          peerTPBadge.style.cssText = 'background:#1b6b46; color:#ffffff; border-color:#1b6b46;';
+          peerFeedbackBox.textContent = 'Cemerlang! Lukisan perspektif rakan anda tepat pada Titik Lenyap, konsisten arah cahaya, berbayang betul dan sangat kemas (TP 6).';
+        } else if (count >= 2) {
+          peerTPBadge.textContent = 'Mencapai TP 5';
+          peerTPBadge.style.cssText = 'background:#a8460b; color:#ffffff; border-color:#a8460b;';
+          peerFeedbackBox.textContent = 'Bagus! Kesan pencahayaan telah dipertimbangkan (TP 5). Perkemas garisan objek dan padam garisan binaan berlebihan untuk mencapai TP 6.';
+        } else {
+          peerTPBadge.textContent = 'Perlu Bimbingan';
+          peerTPBadge.style.cssText = 'background:#1d4ed8; color:#ffffff; border-color:#1d4ed8;';
+          peerFeedbackBox.textContent = 'Bantu rakan menyemak ketepatan garisan menuju Titik Lenyap dan konsistensi arah sumber cahaya.';
+        }
+      }
+      peerChecks.forEach(c => c.addEventListener('change', updatePeer));
+      updatePeer();
+
+      /* ---------------------------------------------------------
+         9. LUKISAN AWAL & RESPONSIF
+         --------------------------------------------------------- */
+      function redrawAllCanvases() {
+        drawHeroPlate();
+        drawPerspectiveSim();
+        drawLightingSim();
+        initPracticeCanvases(true);
+      }
+      drawHeroPlate();
+      updateStepUI();
+      drawLightingSim();
+      initPracticeCanvases(false);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(redrawAllCanvases);
+      }
+      window.addEventListener('resize', () => {
+        if (!mobileMenu.hidden && window.innerWidth >= 1024) {
+          setMobileMenu(false);
+        }
+        redrawAllCanvases();
+      });
+    });
+  </script>
+</body>
+</html>
