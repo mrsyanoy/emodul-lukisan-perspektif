@@ -2109,7 +2109,7 @@
             <h2 id="heading05">Video Pembelajaran &amp; Tunjuk Cara</h2>
             <p style="margin-top: 8px; color: var(--muted-dark-bg);">Tonton langkah demi langkah melukis perspektif 1, 2 &amp; 3 titik serta membina lukisan perspektif asas.</p>
           </div>
-          <button id="btnToggleManageVideo" type="button" class="btn btn--dark-ghost" aria-expanded="false" aria-controls="manageVideoPanel">+ Tambah Video Lain</button>
+          <button id="btnToggleManageVideo" type="button" class="btn btn--dark-ghost" aria-expanded="true" aria-controls="manageVideoPanel">Tutup Panel Tambah Video</button>
         </div>
 
         <div class="stack-md">
@@ -2188,11 +2188,11 @@
           </div>
         </div>
 
-        <!-- Panel Tambah Video Guru -->
-        <div id="manageVideoPanel" class="panel stack-md" hidden>
+        <!-- Panel Tambah Video Guru (Sentiasa Kelihatan sebagai Template) -->
+        <div id="manageVideoPanel" class="panel stack-md">
           <div>
             <h3>Tambah Video YouTube Tambahan (Disimpan dalam Pelayar)</h3>
-            <p style="font-size: 16px; color: var(--muted-dark-bg); margin-top: 4px;">Tampal mana-mana pautan YouTube tambahan untuk paparan kelas.</p>
+            <p style="font-size: 16px; color: var(--muted-dark-bg); margin-top: 4px;">Tampal mana-mana pautan YouTube tambahan untuk paparan kelas. Video akan disimpan terus dalam pelayar peranti ini.</p>
           </div>
           <div class="grid" style="gap: 12px; align-items: end;">
             <div class="col-span-4 stack-sm">
@@ -2207,7 +2207,7 @@
               <button id="btnSaveExtraVideo" type="button" class="btn btn--primary" style="width: 100%; height: 48px;">Muatkan Video</button>
             </div>
           </div>
-          <div id="extraVideoMsg" role="alert" aria-live="polite" style="font-size: 16px; color: #fca5a5;" hidden></div>
+          <div id="extraVideoMsg" role="status" aria-live="polite" style="font-size: 15px; color: #fca5a5;" hidden></div>
           <div id="extraVideosGrid" class="video-grid"></div>
         </div>
       </div>
@@ -3461,15 +3461,25 @@
         const willOpen = manageVideoPanel.hidden;
         manageVideoPanel.hidden = !willOpen;
         btnToggleManageVideo.setAttribute('aria-expanded', String(willOpen));
+        btnToggleManageVideo.textContent = willOpen ? 'Tutup Panel Tambah Video' : '+ Tambah Video Lain';
       });
 
       const extraVideosGrid = document.getElementById('extraVideosGrid');
       function renderExtraVideos() {
         extraVideosGrid.innerHTML = '';
-        extraVideos.forEach((v, idx) => {
-          const ytId = extractYouTubeId(v.url);
-          if (!ytId) return;
+        const validVideos = extraVideos
+          .map((v, idx) => ({ v, idx, ytId: extractYouTubeId(v && v.url) }))
+          .filter(item => item.ytId);
 
+        if (!validVideos.length) {
+          const emptyCard = document.createElement('div');
+          emptyCard.style.cssText = 'grid-column: 1 / -1; padding: 22px 20px; border: 1px dashed rgba(255, 255, 255, 0.22); border-radius: var(--r-md); background: rgba(255, 255, 255, 0.03); color: var(--muted-dark-bg); font-size: 15px; text-align: center;';
+          emptyCard.textContent = 'Belum ada video tambahan disimpan. Tampal pautan YouTube di atas dan tekan "Muatkan Video" untuk menambah paparan baharu.';
+          extraVideosGrid.appendChild(emptyCard);
+          return;
+        }
+
+        validVideos.forEach(({ v, idx, ytId }) => {
           const card = document.createElement('article');
           card.className = 'panel stack-sm';
           card.style.padding = '16px';
@@ -3515,15 +3525,19 @@
         const msgEl = document.getElementById('extraVideoMsg');
         const ytId = extractYouTubeId(urlEl.value);
         if (!ytId) {
+          msgEl.style.color = '#fca5a5';
           msgEl.textContent = 'Pautan YouTube tidak sah. Sila masukkan pautan penuh YouTube.';
           msgEl.hidden = false;
           return;
         }
-        msgEl.hidden = true;
-        extraVideos.push({ title: titleEl.value.trim() || `Video Tambahan ${extraVideos.length + 1}`, url: urlEl.value.trim() });
+        const newTitle = titleEl.value.trim() || `Video Tambahan ${extraVideos.length + 1}`;
+        extraVideos.push({ title: newTitle, url: urlEl.value.trim() });
         try { localStorage.setItem(EXTRA_KEY, JSON.stringify(extraVideos)); } catch {}
         titleEl.value = '';
         urlEl.value = '';
+        msgEl.style.color = '#86efac';
+        msgEl.textContent = `Video "${newTitle}" berjaya disimpan dalam pelayar ini.`;
+        msgEl.hidden = false;
         renderExtraVideos();
       });
       renderExtraVideos();
